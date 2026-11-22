@@ -221,6 +221,10 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
 - **Small macOS traps:** `.pth` files in a venv got the hidden flag (editable install broken, 2026-09-06); launching
   Ollama with `open -a` from a shell hands it the shell's environment (launch from Spotlight); lane scripts kept in
   `/tmp` were lost in a reboot (keep set-aside run dirs under `bench/results/_aside/`, 2026-10-08).
+- **The local models' weights were never written down.** The harness stores no digest for Ollama tags, so the only
+  record of what the two local lanes ran is the files on the owner's Mac; a disk clean-up could have removed them.
+  Now: the digests are in section 8.1 of the confirmatory run report and both models stay installed until
+  publication; the harness still does not record them. 2026-11-22.
 
 Detail: `docs/03-brainstorm/decisions-log.md` for every D and OEP; `bench/README.md` for the harness lessons;
 `CHANGELOG.md` for what shipped.
@@ -257,6 +261,9 @@ Three sentences: what changed, why, which section above it touches. Newest at th
 - 2026-11-17 — The confirmatory round closed with three replies for all ten models and the final analysis was
   written; the verdicts did not move against the interim run. One new scar under Lesson D (a waiting loop stretched by
   computer sleep, a probe that passed while real requests were refused). Section 6 brought up to date.
+- 2026-11-22 — The weights digests of the two local models (MedGemma, Gemma 4 e4b) were read from the Ollama store,
+  re-hashed and written into section 8.1 of the confirmatory run report. A disk clean-up showed that no run records
+  them and that the files on the Mac were the only pin. One new scar under Lesson E; no behaviour changed.
 
 ---
 

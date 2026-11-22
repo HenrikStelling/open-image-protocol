@@ -161,3 +161,21 @@ python bench/confirm/analyze.py --label confirm:
 reads every run directory under `bench/results/` whose `run_meta.label` starts with `confirm:` (latest per model) and rewrites
 `docs/reports/confirmatory-<date>.md`. The run directories (`results.jsonl`, `tasks.json`, `run_meta.json`) are frozen after F7
 and go into the next version of the Zenodo data bundle (9).
+
+### 8.1 Weights of the two local models (added 2026-11-22, after the final date above)
+
+The harness records no weights digest for Ollama models (`run_meta.model_ids` is `null` for every `ollama/…` entry), and the
+registration states that no model is pinned (4.4, 6.4). For the two local lanes the files on the owner's Mac are therefore the
+only record of what was run. Read from the Ollama model store on 2026-11-22 (Ollama 0.40.14):
+
+| tag | `ollama list` id | layer | sha256 | bytes | file created |
+|---|---|---|---|---|---|
+| `medgemma1.5:4b` | `e3cf59767d36` | model | `a051c2bd4ab8d5b7f4df8eec344f2fdd603efb2d098da799dc16c95e9e8bc838` | 3,338,928,384 | 2026-09-08 |
+| `gemma4:e4b-it-qat` | `ee6656371218` | model | `e8b6a059ba86947a44ace84d6e5679795bc41862c25c30513142588f0e9dba1d` | 5,154,939,136 | 2026-06-09 |
+| `gemma4:e4b-it-qat` | | projector | `c6398448d84a4836fdedf58f9775979e69ae0cc4dfdf4d697b5597693a555b12` | 991,551,904 | 2026-06-09 |
+
+All three files were re-hashed on 2026-11-22 and equal their digest. None has been rewritten since it was created, so every
+local run of the project (pilot 2026-09-08 to this round) read these files; this is inferred from the file dates, not recorded
+per run. The `medgemma1.5:4b` manifest was rewritten on 2026-10-16 08:13 (runner-variant entries added, coinciding with the
+first MedGemma run of that day); its model layer was not touched. Not checked: whether the tags on the Ollama registry still
+point to these weights. The five cloud lanes have no such record. Both local models stay installed until publication.
