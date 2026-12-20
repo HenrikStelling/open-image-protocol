@@ -1,14 +1,15 @@
 # Reading protocol: human reference reading for OIP-Bench
 
-Version 1.0, DRAFT of 2026-11-06. Supersedes `PROTOKOLL.md` (German, version 0.2 of 2026-11-04). Version 0.1 of 2026-11-02 is
+Version 1.0, frozen on 2026-12-20 (drafted 2026-11-06). Supersedes `PROTOKOLL.md` (German, version 0.2 of 2026-11-04). Version 0.1 of 2026-11-02 is
 the version attached to the OSF registration of the confirmatory round (https://osf.io/9rxbk, registered 2026-11-03); that
 registration is not edited. Every change of substance since 0.1 is listed in section 9. Sections 1 to 7 are the measurement
 definitions and the analysis plan; they are frozen before the first reading. Section 8 is the operating guide for the sheet and
 is not part of the frozen definitions. Section 10 records the freeze.
 
-Status at this draft (2026-11-09): no reading has taken place (no reader file exists under `bench/reader/readings/`). The
-ethics committee has answered that no vote is required; its written answer is outstanding (section 7). The
-protocol is frozen before the first reading, after the first author has approved the text.
+Status at the freeze (2026-12-20): no reading has taken place (no reader file exists under `bench/reader/readings/`). The
+ethics committee has given a positive assessment (reference 251/26 of 2026-12-18, section 7). The first author approved the
+text on 2026-11-20 after a cross-check by the co-author at Otto von Guericke University Magdeburg; the ethics passages were
+then updated to the committee's decision (section 9, item 2).
 
 ## 1. Aim
 
@@ -156,13 +157,21 @@ reader, image and task).
 Public, de-identified datasets; no patient contact; no data from a clinic. The readers are specialists who read public images;
 no reader data beyond the readings and the pseudonym (R1, R2, R3, NM1) are collected.
 
-The question whether a reader study on public data requires an ethics vote was put to the Ethics Committee of the
-Otto-von-Guericke-Universität Magdeburg through the co-author at Otto von Guericke University Magdeburg (inquiry of [DATE]). The inquiry also asked whether the answer
-covers the external co-authors and the readers who are not affiliated with that university.
+The study was submitted for assessment to the Ethics Committee of the Otto-von-Guericke-Universität Magdeburg at the Medical
+Faculty and the University Hospital Magdeburg by the co-author at Otto von Guericke University Magdeburg, who is the study
+lead of the application (application of 2026-11-17 under section 15 of the professional code for physicians, as a research
+programme: evaluation of multimodal AI models on publicly available, de-identified medical image datasets with a specialist
+reference reading). The application names the first author as project partner outside the university and the specialist
+readers as co-authors.
 
-Answer: the committee stated that no ethics vote is required for a reader study on public, de-identified data ([SENDER,
-REFERENCE, DATE OF THE WRITTEN ANSWER]). Scope (question 3, external co-authors and readers): [TO FILL FROM THE WRITTEN
-ANSWER]. [Bracketed items are filled in at the freeze, from the committee's written answer.]
+The committee asked for written clarification of four points (number of images and models, the OSF registration, the models
+under study, the possibility of re-identification); they were answered in writing on 2026-12-10.
+
+Assessment: positive ("zustimmende Bewertung": no ethical objections to the conduct of the study), reference number 251/26,
+letter of 2026-12-18 signed by the chairman of the committee, given on condition that the circumstances remain unchanged. The
+letter states that the committee examines data-protection aspects only in summary and that its assessment does not replace
+the consultation of the responsible data protection officer. The letter is on file with the authors; the reference number is
+cited in the manuscript.
 
 The reader CSV files are published with the reader pseudonym.
 
@@ -198,13 +207,15 @@ https://osf.io/9rxbk. Changes of substance since then, with date and reason:
    the blinding is procedural, not technical; the readers are not pointed to the repository or the key file, the sheet shows a
    running number instead of the item id, and each reader attests after the reading that no value was looked up. The point is
    named in the limitations. Reason: the earlier sentence described a safeguard that the public data do not provide.
-2. **2026-11-06 (version 1.0), section 7, ethics.** Version 0.1 said that whether the first author's institution requires a
-   confirmation for reader studies on public data "is clarified beforehand and stated in the paper". Replaced by: the question
-   was put to the Ethics Committee of the Otto-von-Guericke-Universität Magdeburg through the co-author at Otto von Guericke University Magdeburg, including the question
-   whether the answer covers the external co-authors and readers; the committee's answer (name, reference number, date, scope)
-   is recorded in section 7. Reason: the first author works in a private practice without an ethics committee of its own; the co-author is a member
-   of the OVGU Faculty of Medicine, whose committee advises its members (confirmed by the first author 2026-11-09).
-   Status 2026-11-09: the committee answered that no vote is required; its written answer is outstanding.
+2. **2026-11-06 (version 1.0), section 7, ethics; completed at the freeze.** Version 0.1 said that whether the first author's
+   institution requires a confirmation for reader studies on public data "is clarified beforehand and stated in the paper".
+   Replaced by: the study was submitted to the Ethics Committee of the Otto-von-Guericke-Universität Magdeburg through the
+   co-author at Otto von Guericke University Magdeburg; the committee's assessment (reference number, date) is recorded in
+   section 7. Reason: the first author works in a private practice without an ethics committee of its own; the co-author is a
+   member of the OVGU Faculty of Medicine, whose committee advises its members (confirmed by the first author 2026-11-09).
+   Drafts of this version dated 2026-11-09 to 2026-11-20 said, on the basis of oral information, that the committee had
+   answered that no vote was required. That sentence is withdrawn: the committee assessed the study on a formal application
+   and gave a positive assessment (251/26, 2026-12-18).
 3. **2026-11-06 (version 1.0), language and wording.** The protocol is now in English (`PROTOCOL.md`); `PROTOKOLL.md` stays in
    the repository as the historical version with a note at the top. Project-internal process terms were removed; persons are
    named by author role or affiliation, work done by scripts is attributed to the script (`build_set.py`, `collect.py`). Editorial, no change
@@ -222,11 +233,13 @@ contains no pointer to the repository or the key file.
 
 ## 10. Freeze record
 
-To be filled in at the freeze, after the ethics answer is on file and the first author has approved the text:
-
-- No reading had taken place at the freeze: [confirmed on DATE; `bench/reader/readings/` empty].
-- Commit: [HASH]; tag: `reader-protocol-1.0`.
-- sha256 of `PROTOCOL.md`: [HASH]; of `items.json`: `2349a71e6e278e536bc293f170b7550572341cb37b1b0e1b997c0b53fb5281d2`
-  (the item list with the per-image sha256 values is `items.json` itself).
+- Frozen on 2026-12-20, after the ethics assessment was on file (section 7) and the first author had approved the text.
+- No reading had taken place at the freeze: no directory `bench/reader/readings/` and no reader file existed on the reading
+  computer (checked on 2026-12-20).
+- Tag: `reader-protocol-1.0`. A file cannot contain its own checksum or the id of the commit that holds it; the commit id and
+  the sha256 of this file are therefore recorded in the annotation of the tag and in the OSF registration.
+- sha256 of `items.json`: `2349a71e6e278e536bc293f170b7550572341cb37b1b0e1b997c0b53fb5281d2` (the item list with the
+  per-image sha256 values is `items.json` itself).
 - OSF registration in project https://osf.io/ntgrb, referring to https://osf.io/9rxbk and stating that it supersedes the
-  version 0.1 attached there: [URL / DOI, TIMESTAMP].
+  version 0.1 attached there. This file is not edited after the freeze; the URL and timestamp of the registration are
+  recorded in `docs/paper/` after submission.

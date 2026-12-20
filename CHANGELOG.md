@@ -13,6 +13,8 @@ All notable changes to the specification, the reference implementation and the b
 
 ## Unreleased
 
+- Reader study: protocol 1.0 frozen on 2026-12-20 at tag `reader-protocol-1.0` (`bench/reader/PROTOCOL.md`, English; ethics committee assessment 251/26 of 2026-12-18 in section 7; freeze record in section 10). No reading had taken place. The German `PROTOKOLL.md` stays as the historical version.
+
 Documentation only, from the co-author review of 2026-10-23 (`docs/paper/coauthor-review-2026-10-23-actions.md`):
 - Vision and specification state the position relative to DICOM (derived from it, not a replacement; input side, findings excluded), that OIP is a protocol and schema with the `.oip` directory as one transport, the one-package-one-image limit, and the planned transports (OIP in DICOM, service response, viewer export), none implemented.
 - Manifest rule 8: layers L3 and L4 carry no detection of their own; every region and measurement names its tool and version, and its assertion level follows from the tool.
