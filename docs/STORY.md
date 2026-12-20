@@ -231,7 +231,7 @@ Detail: `docs/03-brainstorm/decisions-log.md` for every D and OEP; `bench/README
 
 ---
 
-## 6. Where the work stands (2026-11-17)
+## 6. Where the work stands (2026-12-20)
 
 - Protocol 0.1 draft, implementation 0.2.1, released on GitHub and Zenodo (software DOI 10.5281/zenodo.23490342,
   concept DOI 10.5281/zenodo.23052074, data bundle DOI 10.5281/zenodo.23040047).
@@ -242,10 +242,12 @@ Detail: `docs/03-brainstorm/decisions-log.md` for every D and OEP; `bench/README
   models check the file against the image; the OIP file is believed less often than a plain note; scale cannot be
   read from the image alone), three not confirmed, each short by one or two models. Final report and addendum for the
   paper written 2026-11-17.
-- Reader study: protocol 1.0 drafted in English (`bench/reader/PROTOCOL.md`), reader information sheet and OSF form
-  text ready; freeze, registration and first reading wait for Ibrahim's check and the ethics committee's answer.
-- Open on the owner: Ibrahim's check of the reader documents, the ethics answer, the provider invoices for the real
-  spend, the Zenodo data-bundle version with the ten run directories, the registration DOI.
+- Reader study: protocol 1.0 frozen on 2026-12-20 at tag `reader-protocol-1.0` (`bench/reader/PROTOCOL.md`), after
+  the ethics committee's positive assessment (251/26, 2026-12-18). Two radiologists and one nuclear medicine
+  physician from other institutions read; the OSF registration comes before the first reading.
+- Open on the owner: the OSF registration of the reader protocol, the readings, a third radiologist for disputed
+  images, the provider invoices for the real spend, the Zenodo data-bundle version with the ten run directories,
+  the registration DOI.
 
 Detail: `PLAN.md` section 0 and the run log; the project memory in the Claude session.
 
@@ -264,6 +266,10 @@ Three sentences: what changed, why, which section above it touches. Newest at th
 - 2026-11-22 — The weights digests of the two local models (MedGemma, Gemma 4 e4b) were read from the Ollama store,
   re-hashed and written into section 8.1 of the confirmatory run report. A disk clean-up showed that no run records
   them and that the files on the Mac were the only pin. One new scar under Lesson E; no behaviour changed.
+- 2026-12-20 — The reader protocol 1.0 was frozen at tag `reader-protocol-1.0` after the ethics committee's positive
+  assessment (251/26). Drafts had said, from oral information, that no vote was needed; the committee instead
+  assessed the study on a formal application, so that sentence was withdrawn in the protocol. Section 6 brought up
+  to date; no pipeline behaviour changed.
 
 ---
 
