@@ -4,10 +4,11 @@ Draft 2026-11-09 for a second registration in project https://osf.io/ntgrb/. It 
 (`PROTOKOLL.md`) attached to registration https://osf.io/9rxbk (2026-11-03). Every block is taken from
 `bench/reader/PROTOCOL.md` version 1.0; attach that file and `bench/reader/items.json` to the draft. Items in square brackets
 are filled in at the freeze (tag `reader-protocol-1.0`) or are German notes for Henrik, not for the form. Register before the
-first reading; the waiver letter is added later to the protocol's section 7 and to Methods, not to this registration.
+first reading. The ethics committee's positive assessment (251/26, 2026-12-18) is on file and is stated in the protocol's
+section 7.
 
-Order on the day: kimi-k3 complete (optional, Henrik's decision) → PROTOCOL.md section 7 (date and form of the committee's
-answer) and section 10 filled in → commit, tag `reader-protocol-1.0`, push → this registration submitted → first reading.
+Order on the day: PROTOCOL.md sections 7 and 10 filled in → commit, tag `reader-protocol-1.0`, push → this registration
+submitted → first reading.
 
 ---
 
@@ -138,4 +139,4 @@ Sensitivity analysis of the orientation conflict trials without the images on wh
 ## Page "Other"
 
 ### Context And Additional Information (optional)
-Protocol attached (PROTOCOL.md version 1.0, English); item list attached (items.json, sha256 [HASH], unchanged since the version attached to https://osf.io/9rxbk). Frozen at https://github.com/HenrikStelling/open-image-protocol/tree/reader-protocol-1.0 (commit [HASH]). This registration supersedes the German protocol version 0.1 attached to https://osf.io/9rxbk; changes since 0.1 are listed in section 9 of the protocol. Ethics: the Ethics Committee of the Otto-von-Guericke-Universität Magdeburg, consulted through the co-author at Otto von Guericke University Magdeburg, stated on [DATE] that no ethics vote is required for a reader study on public, de-identified data; a written waiver was requested on [DATE] and is pending; its reference number and date will be recorded in the protocol's section 7 and in the manuscript's Methods, not by editing this registration. The reader CSV files and attestations are published with the pseudonyms in the study's Zenodo data bundle (10.5281/zenodo.23040047). Any departure from this protocol is listed in a "Deviations" section of the report and in Methods.
+Protocol attached (PROTOCOL.md version 1.0, English); item list attached (items.json, sha256 [HASH], unchanged since the version attached to https://osf.io/9rxbk). Frozen at https://github.com/HenrikStelling/open-image-protocol/tree/reader-protocol-1.0 (commit [HASH]). This registration supersedes the German protocol version 0.1 attached to https://osf.io/9rxbk; changes since 0.1 are listed in section 9 of the protocol. Ethics: the study was submitted to the Ethics Committee of the Otto-von-Guericke-Universität Magdeburg at the Medical Faculty and the University Hospital Magdeburg through the co-author at Otto von Guericke University Magdeburg (application of 2026-11-17); the committee gave a positive assessment on 2026-12-18 (reference number 251/26), before the first reading. The reader CSV files and attestations are published with the pseudonyms in the study's Zenodo data bundle (10.5281/zenodo.23040047). Any departure from this protocol is listed in a "Deviations" section of the report and in Methods.
