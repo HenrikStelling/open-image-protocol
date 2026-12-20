@@ -60,5 +60,6 @@ unchanged against the version the status note described.
 ## 5. Open
 
 - OSF registration of the protocol: [URL, timestamp].
-- Start and end date of the reading.
+- Start and end date of the reading: not fixed in advance (decision of the first author, 2026-12-20; the readers work in
+  their own time). They are taken from the timestamps of the reading files and entered here after the reading.
 - The third radiologist.
