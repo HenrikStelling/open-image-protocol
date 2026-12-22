@@ -12,7 +12,7 @@ Follows `RA-reader-protocol-status-2026-11-09.md`. The reading has not started.
 | sha256 of `PROTOCOL.md` | `3f1f968d06b9507f10bb6299f26a53021597a54897e0c520003fd91f36b42023` |
 | sha256 of `items.json` | `2349a71e6e278e536bc293f170b7550572341cb37b1b0e1b997c0b53fb5281d2` (unchanged since commit `abcad9f`) |
 | Readings at the freeze | none; no directory `bench/reader/readings/` existed |
-| OSF registration | https://osf.io/jzsfp, registered 2026-12-20 14:46 CET (project https://osf.io/ntgrb, template OSF Preregistration); details in section 5 |
+| OSF registration | https://osf.io/jzsfp, registered 2026-12-20 14:46 CET, public, DOI 10.17605/OSF.IO/JZSFP (project https://osf.io/ntgrb, template OSF Preregistration); details in section 5 |
 
 The commit id and the checksum of the protocol are recorded in the tag annotation, because a file cannot contain its own
 checksum.
@@ -64,8 +64,10 @@ unchanged against the version the status note described.
   date registered 2026-12-20 14:46 CET, submitted by the first author. Attached: `PROTOCOL.md` (the frozen file, sha256 as in
   section 1) and `items.json` (the file uploaded for https://osf.io/9rxbk on 2026-11-03, unchanged). It states that it
   supersedes the German protocol 0.1 attached to https://osf.io/9rxbk.
-- State on 2026-12-20: pending approval by the second contributor (the co-author at Otto von Guericke University Magdeburg);
-  the registration becomes public when he approves. The DOI is added here once OSF has issued it.
+- State: public and approved. The second contributor (the co-author at Otto von Guericke University Magdeburg) approved on
+  2026-12-20 at 19:57 CET (time as reported by the first author); checked against the public OSF record on 2026-12-21
+  (public, revision state "approved", not embargoed, not withdrawn).
+- DOI of the registration: 10.17605/OSF.IO/JZSFP (https://doi.org/10.17605/OSF.IO/JZSFP).
 - Form answers that were not in the prepared text because the form offers fixed categories: study type "Non-randomized
   study" and "Descriptive study"; blinding "Researchers or observers who code or interpret data for analysis will not be
   aware of the assigned treatments during coding" (the readers; the exact procedure is in the free-text field and in
