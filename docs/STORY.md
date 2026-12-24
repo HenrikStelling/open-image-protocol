@@ -270,6 +270,14 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   assessment (251/26). Drafts had said, from oral information, that no vote was needed; the committee instead
   assessed the study on a formal application, so that sentence was withdrawn in the protocol. Section 6 brought up
   to date; no pipeline behaviour changed.
+- 2026-12-23 — The readings began (R1 complete, R2 through blocks A to C). New pitfall: the reading sheet's server
+  ended together with the terminal it ran in, in the middle of R2's block B. The sheet showed "save failed", and after
+  the restart the image stayed black until the page was reloaded, because the browser does not retry a failed image by
+  itself. One measurement made during the outage reached only the browser and the reader's CSV export, not the server
+  file. The export in turn labels every row with the block selected at export time, so exports are backups and must
+  not sit next to the server files. Two gaps in the adjudication rule were closed in the freeze note before the two
+  radiologists were compared (not assessable against a measurement in block B is disputed; block D is not
+  adjudicated). No pipeline behaviour changed.
 
 ---
 

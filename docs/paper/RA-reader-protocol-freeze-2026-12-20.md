@@ -76,3 +76,54 @@ unchanged against the version the status note described.
 - Start and end date of the reading: not fixed in advance (decision of the first author, 2026-12-20; the readers work in
   their own time). They are taken from the timestamps of the reading files and entered here after the reading.
 - The third radiologist.
+
+## 6. Clarifications to the adjudication rule (2026-12-23)
+
+Section 5 of the frozen protocol leaves two cases open. The first author fixed both on 2026-12-23. The protocol file is
+not changed; these clarifications are reported as such.
+
+1. Block B, "not assessable" against a measurement: if one radiologist marks an image as not assessable and the other
+   stores a CTR, the image is disputed and goes to the third reader, as the protocol already says for the categorical
+   answers in blocks A and C. The reference then follows the protocol rule (median of three values, or "not assessable"
+   if two of the three readers say so).
+2. Block D (CTR on NIH, optional) is not named in the adjudication rule and is read literally: no adjudication in block
+   D. Where both radiologists measured, the reference is their mean and the differences are reported; an image that
+   either reader marked as not assessable has no human reference and is counted.
+
+A consequence that follows from the protocol as written: the third reader reads only disputed images. If no image
+meets a criterion, there is no third reading and the report says so.
+
+State when these rules were fixed: R1 had finished blocks A to D (2026-12-21 and 2026-12-22); R2 had finished blocks A
+and C and 99 of the 100 images of block B in the server file (last row 2026-12-23 07:22 CET) and had not started block
+D. The hundredth image of block B is the subject of section 7. No comparison of the two radiologists on study
+images had been made; the files had only been checked one by one for completeness and format, and the two readers'
+values on the three practice images (not analysed) had been set side by side after the calibration. No comparison with
+the key or the package values had been made.
+
+Also to be handled by the analysis script: in R1's file one image of block D carries both a stored CTR and the "not
+assessable" flag in its final revision (the reader measured, then flagged it with a comment). The flag takes precedence,
+as section 4.2 of the protocol defines "not assessable"; `collect.py` only merges and counts and does not decide this.
+
+## 7. Incident during the reading: server outage on 2026-12-23
+
+On 2026-12-23 the local server of the reading sheet ended together with the terminal it ran in, while R2 was reading
+block B. The last row it wrote is the opening of the 81st image of block B at 06:57:34 CET. The sheet reported "save
+failed". The server was restarted; the image area stayed black until the page was reloaded, because the browser does
+not request a failed image again by itself.
+
+- Images 1 to 80 and 82 to 100 of block B are complete in the server file `readings/R2.csv`.
+- The 81st image (`1d7660e6d97e`) was measured during the outage (final revision 6, 06:57:42 CET). That revision exists
+  in the browser and in the CSV exports the reader made from the sheet at 06:57, 07:12, 07:20 and 07:22 CET, not in the
+  server file. Its intermediate revisions 2 to 5 were never written anywhere.
+- How the row reaches the analysis is still to be done and is recorded here once it is: either the reader opens the
+  image again and the sheet sends its stored state as a new revision, or the row is taken from the export and named as
+  such. The server file is not edited by hand.
+
+Two properties of the sheet that matter for the analysis:
+
+- The CSV export writes the block that is selected at the moment of the export into the `block` column of every row,
+  not the block each row belongs to. Export files are therefore backups only. They must not be placed next to the
+  server files in `readings/`, where `collect.py` would read them and count their rows under the wrong block; they are
+  kept in a separate folder. Step 8 of section 8 of the protocol is applied in that sense.
+- Two saves sent within a few milliseconds can reach the server in reverse order (seen once in R1's file, 93 ms). The
+  revision number, not the timestamp, decides which row is the latest, which is what `collect.py` uses.
