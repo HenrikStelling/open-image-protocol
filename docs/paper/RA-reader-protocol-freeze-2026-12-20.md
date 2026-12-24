@@ -127,3 +127,51 @@ Two properties of the sheet that matter for the analysis:
   kept in a separate folder. Step 8 of section 8 of the protocol is applied in that sense.
 - Two saves sent within a few milliseconds can reach the server in reverse order (seen once in R1's file, 93 ms). The
   revision number, not the timestamp, decides which row is the latest, which is what `collect.py` uses.
+
+## 8. Contact during the reading on 2026-12-22 (to be reported as a deviation)
+
+What the reading files show (timestamps in CET, all on 2026-12-22, both radiologists read on the same computer of the
+first author, one after the other):
+
+| Time | File | Event |
+|---|---|---|
+| 06:05:52 | R1 | last row of block D; R1 had answered block A on 2026-12-21 |
+| 06:07:21 | R2 | first row of block A |
+| 06:21:44 | R2 | answer to image `d2b5d829eb94` of block A |
+| 06:23:14 | R2 | comment on the same image (image 147 of 150), answer unchanged; 90 seconds without a row before it |
+| 06:23:26 | R2 | last row of block A (image 150) |
+| 06:24:49 | R1 | revision 3 of the same image: a comment added, answer and basis unchanged against revision 2 of 2026-12-21 |
+| 06:24:59 | R2 | first row of block B |
+
+The reader id of the sheet was therefore switched from R2 to R1 and back within R2's session. This is the only place
+in the two files where a row was written to one reader's file during the other reader's session.
+
+Account of the first author (statements of 2026-12-24; not verifiable from the files): Each radiologist read alone,
+without the other being present, and each looked only at his own sheet. R2 asked questions of understanding during
+block A. The first author answered them with the general rule that uncertainties are best written into the comment
+field. After this had been clarified, R1, who had finished his own reading at 06:05, at his own request added the
+comment to his own answer for this image himself, after R2 had finished block A. Only around this entry were both
+radiologists briefly present at the same time; the first author was available to each of them individually for
+questions. The first author saw R1's sheet once the comment had been entered, to check that the sheet works as intended
+and that both readers understand it in the same way. He did not assess or influence any answer, and R2 was given no
+hint of R1's answer.
+
+Assessment against the protocol:
+
+- Questions of understanding about the rules and the sheet are answered by the first author for every reader in the
+  same way; this serves the standardised procedure and is not a deviation, as long as no answer to an image is
+  suggested.
+- Section 2 says that corrections are made only by the reader. The entry in R1's file was made by R1; it is kept as
+  R1's final revision for this image. Nothing is removed from the files.
+- Both readers' answers to this image had been given before the exchange (R1 on 2026-12-21, R2 at 06:21:44) and were
+  not changed afterwards; the answers agree. The image is in block A only and is not among the disputed images.
+- The deviation: section 2 says that the readers see no values of the other reader. R1 added a comment to one study
+  image after R2's question had been settled, with both radiologists briefly present; the two comments concern the
+  same image and are 95 seconds apart. No value was passed on by the account above, but the comment in R1's file is
+  not independent of R2's reading. It is one comment on one of 433 items; it enters no statistic. In the first
+  author's own judgement he should not have allowed it. It is stated in the limitations of the manuscript, and the two
+  readers' confirmations by e-mail should cover it in their own words.
+- By the account above the first author saw R1's answer and comment for this one image while he was the contact for
+  R2's questions. R2 had answered this image and finished block A before that; the later blocks contain other images.
+- For the remaining readings only one reader is present at a time, and a reader's file is looked at read-only, not
+  through the sheet.
