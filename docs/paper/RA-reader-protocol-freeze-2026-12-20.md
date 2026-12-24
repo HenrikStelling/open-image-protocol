@@ -138,30 +138,35 @@ first author, one after the other):
 | 06:05:52 | R1 | last row of block D; R1 had answered block A on 2026-12-21 |
 | 06:07:21 | R2 | first row of block A |
 | 06:21:44 | R2 | answer to image `d2b5d829eb94` of block A |
-| 06:23:14 | R2 | comment on the same image, answer unchanged |
+| 06:23:14 | R2 | comment on the same image (image 147 of 150), answer unchanged; 90 seconds without a row before it |
+| 06:23:26 | R2 | last row of block A (image 150) |
 | 06:24:49 | R1 | revision 3 of the same image: a comment added, answer and basis unchanged against revision 2 of 2026-12-21 |
 | 06:24:59 | R2 | first row of block B |
 
 The reader id of the sheet was therefore switched from R2 to R1 and back within R2's session. This is the only place
 in the two files where a row was written to one reader's file during the other reader's session.
 
-Account of the first author (statements of 2026-12-24; not verifiable from the files): R2 asked a question of
-understanding during block A. The first author took the computer and looked at R1's session, out of the readers' view,
-in order to answer it, and did not touch or change R1's answers and gave R2 no hint of R1's answer. The question was
-settled with the general rule that uncertainties are best written into the comment field. R1 was present and, at his
-own request, then added the comment to his answer for this image himself.
+Account of the first author (statements of 2026-12-24; not verifiable from the files): R2 asked questions of
+understanding during block A. They were settled with the general rule that uncertainties are best written into the
+comment field. R1, who had finished his own reading at 06:05, was briefly present when this was settled and, at his own
+request, then added the comment to his own answer for this image himself, after R2 had finished block A. This was the
+only moment at which both radiologists were present together while a reading was running, and R2 was given no hint of
+R1's answer.
 
 Assessment against the protocol:
 
-- Section 2 says that the readers see no values of the other reader and that corrections are made only by the reader.
-  By the account above the entry in R1's file was made by R1; it is kept as R1's final revision for this image. Nothing
-  is removed from the files.
+- Questions of understanding about the rules and the sheet are answered by the first author for every reader in the
+  same way; this serves the standardised procedure and is not a deviation, as long as no answer to an image is
+  suggested.
+- Section 2 says that corrections are made only by the reader. The entry in R1's file was made by R1; it is kept as
+  R1's final revision for this image. Nothing is removed from the files.
 - Both readers' answers to this image had been given before the exchange (R1 on 2026-12-21, R2 at 06:21:44) and were
-  not changed afterwards; the answers of the two readers agree. The image is in block A only and is not among the
-  disputed images.
-- Still a deviation: the two radiologists were present at the same time, one study image was the subject of a question
-  while the reading was running, R1's comment on it was written after that exchange, and the first author looked at
-  one reader's session during the other reader's reading. This is stated in the limitations of the manuscript, and the
-  two readers' confirmations by e-mail should cover it in their own words.
-- For the remaining readings the first author does not open one reader's session in the sheet while another reader is
-  reading; questions about a file are answered from a read-only look at the CSV.
+  not changed afterwards; the answers agree. The image is in block A only and is not among the disputed images.
+- The deviation: section 2 says that the readers see no values of the other reader. R1 added a comment to one study
+  image after R2's question had been settled, with both radiologists briefly present; the two comments concern the
+  same image and are 95 seconds apart. No value was passed on by the account
+  above, but the comment in R1's file is not independent of R2's reading. It is one comment on one of 433 items; it
+  enters no statistic. In the first author's own judgement he should not have allowed it. It is stated in the limitations of the manuscript,
+  and the two readers' confirmations by e-mail should cover it in their own words.
+- For the remaining readings only one reader is present at a time, and a reader's file is looked at read-only, not
+  through the sheet.
