@@ -239,3 +239,33 @@ What replaces the adjudication, fixed here before that comparison:
 
 Reporting. The deviation is named in Methods and in the limitations, with the count (4 of 100), the reasons above and
 the bounds. The registration https://osf.io/jzsfp is not changed.
+
+## 10. AP flag in blocks B and D (2026-12-25)
+
+What the reading files show. The field "AP projection" was ticked by neither radiologist on any of the 150 CTR
+images (100 in block B, 50 in block D).
+
+Where the rule stood. Section 4.2 of the protocol (tick when the image was recognisably taken a.p.; measure anyway;
+the analysis reports the AP images separately), section 8, step 4, and the one-page reader sheet each reader
+received. The sheet itself showed the field as a checkbox under every CTR measurement. The short rules that unfold in
+the sheet did not mention it, and there is no key for it.
+
+Decisions of the first author on 2026-12-25, before the key was opened and before the view of any study image was
+looked up:
+
+- No second pass over the images. The protocol would allow one: section 2 lets a reader correct an entry as a new
+  revision, and no rule says when the flag has to be set. It is not done, because the keys `h` and `t` of the sheet
+  clear a stored measurement, because the pass would be prompted by the first author after he knew the count, and
+  because little could be gained (next two points).
+- Each radiologist is asked in his confirmation by e-mail whether he knew the field and left it empty on purpose. The
+  answers are entered here.
+- Block B: VinDr-CXR is described by its authors as a set of postero-anterior radiographs. The value "PA" in the
+  VinDr packages is a hint set at conversion for the whole dataset, not a per-image header value, and is not used as
+  evidence. If the DICOM headers carry a view position, it is reported.
+- Block D: the NIH ChestX-ray14 table gives a view position (PA or AP) for every image; the packages carry it as an
+  external statement and the key lists it. The AP subgroup of block D is defined by this field. Block D is reported
+  for all images and separately for the AP images, next to the readers' flags (none).
+
+Named deviation. Section 4.2 defines the separately reported AP images by the readers' flag. Because no image was
+flagged, the subgroup of block D is defined by the dataset's view position instead. Both are reported. The missing
+line in the short rules is stated in the limitations.
