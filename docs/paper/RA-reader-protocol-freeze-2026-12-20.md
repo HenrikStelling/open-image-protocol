@@ -115,9 +115,12 @@ not request a failed image again by itself.
 - The 81st image (`1d7660e6d97e`) was measured during the outage (final revision 6, 06:57:42 CET). That revision exists
   in the browser and in the CSV exports the reader made from the sheet at 06:57, 07:12, 07:20 and 07:22 CET, not in the
   server file. Its intermediate revisions 2 to 5 were never written anywhere.
-- How the row reaches the analysis is still to be done and is recorded here once it is: either the reader opens the
-  image again and the sheet sends its stored state as a new revision, or the row is taken from the export and named as
-  such. The server file is not edited by hand.
+- Outcome (2026-12-25): R2 opened the image again in the same browser and toggled the "unsure" field, which made the
+  sheet send its stored state. The server file received revisions 7 to 10 at 14:25 CET, the last with the field off
+  again. The final revision 10 carries the same points, cardiac width (889.2 px) and CTR (0.4659) as revision 6 in the
+  exports. The revision numbers of this image in the server file therefore jump from 1 to 7. The 285,116 bytes the
+  file had before are unchanged. Block B of R2 is complete with it: 98 images measured by both radiologists, two
+  marked not assessable by both. The server file was not edited by hand.
 
 Two properties of the sheet that matter for the analysis:
 
@@ -175,3 +178,64 @@ Assessment against the protocol:
   R2's questions. R2 had answered this image and finished block A before that; the later blocks contain other images.
 - For the remaining readings only one reader is present at a time, and a reader's file is looked at read-only, not
   through the sheet.
+
+## 9. Deviation from section 5 of the protocol: no third reader (2026-12-25)
+
+Status: decided by the first author on 2026-12-25. The last author agrees, as stated by the first author on the same
+day.
+
+State at the decision. Both radiologists have completed blocks A to D. By the rule of section 5 of the protocol and
+the clarifications in section 6 of this note, the disputed images are:
+
+| Block | Images | Disputed |
+|---|---|---|
+| A, side orientation | 150 | 0 |
+| B, CTR and cardiac width (VinDr) | 100, of which 98 measured by both and 2 not assessable for both | 4 |
+| C, marker | 82 | 0 |
+| D, CTR (NIH) | 50 | not adjudicated |
+
+All four disputed images exceed the CTR criterion (differences 0.051 to 0.066), three of them also the cardiac-width
+criterion (11.6 to 15.9 percent of the mean).
+
+The deviation. Section 5 says that a third reader reads the disputed images and that the reference is then the median
+of the three values. No third reader reads. The reference for the four disputed images is the mean of the two
+radiologists, as for every other image of block B (section 6, item 2 of the protocol). The reader id R3 stays unused.
+
+Reasons, as they are:
+
+- By the first author's account no radiologist independent of the study was available for the task before
+  submission. The protocol names the readers as co-authors; reading four images does not meet authorship criteria.
+- What a third reading could have changed is bounded. The median of three values lies between the two first readings.
+  On a disputed image the reference can therefore differ from the mean of the two radiologists by at most half their
+  difference, at most 0.033 CTR on a single image. Over the 98 measured images of block B the mean of the reference
+  moves by at most 0.0012 CTR.
+- Inter-reader agreement (section 6, item 1) uses the two radiologists only and is not affected. Blocks A, C and D
+  and the scintigrams are not affected.
+- Where it can matter is the re-scoring of the model replies (section 6, item 3). The tolerances are 0.05 CTR and 10
+  percent of the cardiac width, so on a disputed image a reply can count as right or wrong depending on where between
+  the two readings the reference lies. This concerns at most 4 of 98 images per model and task.
+
+When it was decided. After both readings were complete and the number of disputed images was known; before any
+comparison of the readings with the package values, the key (`set_key.json`) or the model replies. The decision is
+therefore not blind to the inter-reader differences, but it is blind to every result of items 2 and 3. The first
+author confirmed on 2026-12-25 that no such comparison had been made.
+
+What replaces the adjudication, fixed here before that comparison:
+
+1. Main analysis: the reference is the mean of the two radiologists on all 98 measured images.
+2. Bounds for the re-scoring (item 3): on the four disputed images every model reply is scored against R1's value and
+   against R2's value. The lower bound counts a reply as correct only if it is correct against both, the upper bound
+   if it is correct against either. On all four images the two readings lie closer together than twice the tolerance
+   (CTR differences up to 0.066 against 0.10; cardiac widths up to a ratio of 1.17 against 1.22). A reply that is
+   correct against some value between the two readings is then correct against at least one of them, and a reply
+   that is correct against both is correct against every value in between. The two bounds therefore enclose every
+   result that a third reading could have produced. Both are reported next to the main analysis for every model.
+3. Human versus segmentation (item 2): concordance and Bland-Altman are reported with the mean of the two
+   radiologists, and additionally with R1's values and with R2's values on the four images. For the mean difference
+   these two are strict bounds; for the concordance coefficient they are a sensitivity range.
+4. All analyses of items 2 and 3 are repeated without the four images (94 images).
+5. If a main statement differs between the lower and the upper bound, it is reported as depending on these four
+   images, in the results and in the limitations.
+
+Reporting. The deviation is named in Methods and in the limitations, with the count (4 of 100), the reasons above and
+the bounds. The registration https://osf.io/jzsfp is not changed.

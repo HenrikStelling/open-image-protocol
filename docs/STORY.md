@@ -278,6 +278,14 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   not sit next to the server files. Two gaps in the adjudication rule were closed in the freeze note before the two
   radiologists were compared (not assessable against a measurement in block B is disputed; block D is not
   adjudicated). No pipeline behaviour changed.
+- 2026-12-25 — Both radiologists are complete. The measurement lost in the outage was sent again by the reader from
+  the same browser and matches his export. Two deviations from the reader protocol are on record in the freeze note.
+  First, on 2026-12-22 one reader added a comment to an image shortly after the other had commented on it, with both
+  briefly present; no answer changed. Second, four of the hundred heart images are disputed between the two
+  radiologists, and no third reader reads them: none was available, and four images do not carry an authorship. The
+  reference for these four stays the mean of the two, and the analysis reports a lower and an upper bound that
+  enclose whatever a third reading could have produced. This changes what the later analysis script must do; it was
+  fixed before any reading was compared with the package values or the model replies.
 
 ---
 
