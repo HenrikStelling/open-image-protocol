@@ -181,7 +181,8 @@ Assessment against the protocol:
 
 ## 9. Deviation from section 5 of the protocol: no third reader (2026-12-25)
 
-Status: decided by the first author on 2026-12-25. Agreement of the last author: pending, to be entered here.
+Status: decided by the first author on 2026-12-25. The last author agrees, as stated by the first author on the same
+day.
 
 State at the decision. Both radiologists have completed blocks A to D. By the rule of section 5 of the protocol and
 the clarifications in section 6 of this note, the disputed images are:
@@ -216,7 +217,8 @@ Reasons, as they are:
 
 When it was decided. After both readings were complete and the number of disputed images was known; before any
 comparison of the readings with the package values, the key (`set_key.json`) or the model replies. The decision is
-therefore not blind to the inter-reader differences, but it is blind to every result of items 2 and 3.
+therefore not blind to the inter-reader differences, but it is blind to every result of items 2 and 3. The first
+author confirmed on 2026-12-25 that no such comparison had been made.
 
 What replaces the adjudication, fixed here before that comparison:
 
