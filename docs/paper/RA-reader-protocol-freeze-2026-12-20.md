@@ -269,6 +269,12 @@ looked up:
 How this stands to the protocol. Section 4.2 defines the separately reported AP images by the readers' flag. That
 rule is carried out as written: the flags are reported as they are, and no image was flagged. The subgroup of block D
 by the dataset's view position is an addition that was not registered. It replaces nothing, changes no reading and
-no main analysis, and is labelled as not registered where it is reported. If the dataset lists AP images that no
-reader flagged, that is reported as a result about the flag, not corrected. The missing line in the short rules is
-stated in the limitations.
+no main analysis, and is labelled as not registered where it is reported.
+
+How it is worded. The flag is a remark, not a classification task: the rule asks for a tick only when the projection
+is recognisable from the image alone, and an empty field does not state "PA". The readers saw the NIH images as
+8-bit PNG files without header, label or clinical information. If the dataset lists AP images among the 50, the
+report says that the optional flag was not used and gives the dataset's count next to it. This is a statement about
+the flag as an instrument of the sheet (an optional checkbox, absent from the short rules), which is the first
+author's responsibility. It is not an assessment of the readers, and no accuracy of projection recognition is
+computed, since none was planned. The missing line in the short rules is stated in the limitations.
