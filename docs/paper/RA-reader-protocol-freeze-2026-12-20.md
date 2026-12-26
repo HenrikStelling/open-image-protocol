@@ -266,6 +266,9 @@ looked up:
   external statement and the key lists it. The AP subgroup of block D is defined by this field. Block D is reported
   for all images and separately for the AP images, next to the readers' flags (none).
 
-Named deviation. Section 4.2 defines the separately reported AP images by the readers' flag. Because no image was
-flagged, the subgroup of block D is defined by the dataset's view position instead. Both are reported. The missing
-line in the short rules is stated in the limitations.
+How this stands to the protocol. Section 4.2 defines the separately reported AP images by the readers' flag. That
+rule is carried out as written: the flags are reported as they are, and no image was flagged. The subgroup of block D
+by the dataset's view position is an addition that was not registered. It replaces nothing, changes no reading and
+no main analysis, and is labelled as not registered where it is reported. If the dataset lists AP images that no
+reader flagged, that is reported as a result about the flag, not corrected. The missing line in the short rules is
+stated in the limitations.
