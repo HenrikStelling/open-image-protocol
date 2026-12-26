@@ -239,3 +239,42 @@ What replaces the adjudication, fixed here before that comparison:
 
 Reporting. The deviation is named in Methods and in the limitations, with the count (4 of 100), the reasons above and
 the bounds. The registration https://osf.io/jzsfp is not changed.
+
+## 10. AP flag in blocks B and D (2026-12-25)
+
+What the reading files show. The field "AP projection" was ticked by neither radiologist on any of the 150 CTR
+images (100 in block B, 50 in block D).
+
+Where the rule stood. Section 4.2 of the protocol (tick when the image was recognisably taken a.p.; measure anyway;
+the analysis reports the AP images separately), section 8, step 4, and the one-page reader sheet each reader
+received. The sheet itself showed the field as a checkbox under every CTR measurement. The short rules that unfold in
+the sheet did not mention it, and there is no key for it.
+
+Decisions of the first author on 2026-12-25, before the key was opened and before the view of any study image was
+looked up (confirmed by the first author on 2026-12-26):
+
+- No second pass over the images. The protocol would allow one: section 2 lets a reader correct an entry as a new
+  revision, and no rule says when the flag has to be set. It is not done, because the keys `h` and `t` of the sheet
+  clear a stored measurement, because the pass would be prompted by the first author after he knew the count, and
+  because little could be gained (next two points).
+- Each radiologist is asked in his confirmation by e-mail whether he knew the field and left it empty on purpose. The
+  answers are entered here.
+- Block B: VinDr-CXR is described by its authors as a set of postero-anterior radiographs. The value "PA" in the
+  VinDr packages is a hint set at conversion for the whole dataset, not a per-image header value, and is not used as
+  evidence. If the DICOM headers carry a view position, it is reported.
+- Block D: the NIH ChestX-ray14 table gives a view position (PA or AP) for every image; the packages carry it as an
+  external statement and the key lists it. The AP subgroup of block D is defined by this field. Block D is reported
+  for all images and separately for the AP images, next to the readers' flags (none).
+
+How this stands to the protocol. Section 4.2 defines the separately reported AP images by the readers' flag. That
+rule is carried out as written: the flags are reported as they are, and no image was flagged. The subgroup of block D
+by the dataset's view position is an addition that was not registered. It replaces nothing, changes no reading and
+no main analysis, and is labelled as not registered where it is reported.
+
+How it is worded. The flag is a remark, not a classification task: the rule asks for a tick only when the projection
+is recognisable from the image alone, and an empty field does not state "PA". The readers saw the NIH images as
+8-bit PNG files without header, label or clinical information. If the dataset lists AP images among the 50, the
+report says that the optional flag was not used and gives the dataset's count next to it. This is a statement about
+the flag as an instrument of the sheet (an optional checkbox, absent from the short rules), which is the first
+author's responsibility. It is not an assessment of the readers, and no accuracy of projection recognition is
+computed, since none was planned. The missing line in the short rules is stated in the limitations.
