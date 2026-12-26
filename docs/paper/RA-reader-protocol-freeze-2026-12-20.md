@@ -251,7 +251,7 @@ received. The sheet itself showed the field as a checkbox under every CTR measur
 the sheet did not mention it, and there is no key for it.
 
 Decisions of the first author on 2026-12-25, before the key was opened and before the view of any study image was
-looked up:
+looked up (confirmed by the first author on 2026-12-26):
 
 - No second pass over the images. The protocol would allow one: section 2 lets a reader correct an entry as a new
   revision, and no rule says when the flag has to be set. It is not done, because the keys `h` and `t` of the sheet
