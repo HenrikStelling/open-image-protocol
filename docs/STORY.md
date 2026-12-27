@@ -286,6 +286,13 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   reference for these four stays the mean of the two, and the analysis reports a lower and an upper bound that
   enclose whatever a third reading could have produced. This changes what the later analysis script must do; it was
   fixed before any reading was compared with the package values or the model replies.
+- 2026-12-27 — All three readers are done. A new last stage exists: the reader analysis (`bench/reader_analysis.py`
+  with `bench/reader_stats.py`). It lives outside the frozen reader folder and was written, tested on invented files
+  only and committed before it ever read the key. It was checked against the past instead: scoring the stored model
+  replies against the package truth reproduces all 264 cells of the paper's per-task table exactly. Pitfall found on
+  the way: "the latest run per model and condition" no longer means the paper runs, because later repeat runs reused
+  the paper packages and the same condition names; anything that re-reads the paper results must stop at run
+  directories dated 2026-09-22.
 
 ---
 
