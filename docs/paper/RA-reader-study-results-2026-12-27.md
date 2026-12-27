@@ -247,8 +247,8 @@ section 13).
   in the freeze note, section 11; `README.md` in the folder). RA reproduces the report with
   `python bench/reader_analysis.py --study --readings bench/reader_readings`; the re-scoring also needs the paper's run
   directories under `bench/results/`. Zenodo: supplement `oip-bench-reader-study-2026-12.zip` in version v0.3.0 of
-  the data bundle, DOI reserved 10.5281/zenodo.25677540 (registered when the first author publishes the version; cite
-  it only after that).
+  the data bundle, published 2026-12-27, https://doi.org/10.5281/zenodo.25677540. The same version holds the
+  confirmatory round and the unchanged v0.2.1 files; this is the DOI for the data availability statement.
 - Board certification and names of the readers for the author list and Methods.
 - The one-sentence e-mails of the three readers that the protocol asks for, and the individual answers of R1 and R2
   on the AP field (section 5).

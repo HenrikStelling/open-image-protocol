@@ -84,7 +84,8 @@ report both in the supplement.
 
 - Real spend from the Anthropic, OpenAI, Google consoles and the Ollama account.
 - Freeze the ten run directories and ship them in the next Zenodo data-bundle version with `confirm_set.json` and the
-  registration link (registration 9); add the Zenodo version DOI here.
+  registration link (registration 9); add the Zenodo version DOI here. Done 2026-12-27: data bundle v0.3.0,
+  https://doi.org/10.5281/zenodo.25677540, file `oip-bench-confirmatory-2026-11.zip` (the real spend is still open).
 - OSF: DOI of the registration once approved; "Deviations" are not entered on OSF (the registration is not edited), they live
   in the report and in Methods.
 

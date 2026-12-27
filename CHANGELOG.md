@@ -13,6 +13,8 @@ All notable changes to the specification, the reference implementation and the b
 
 ## Unreleased
 
+- Data bundle v0.3.0 published on Zenodo (2026-12-27): https://doi.org/10.5281/zenodo.25677540, in the line of the v0.2.0 bundle (all versions 10.5281/zenodo.23040046). It adds the confirmatory round (`scripts/export_confirmatory_bundle.py`) and the reader study (`scripts/export_reader_bundle.py`) to the unchanged v0.2.1 files.
+
 - Reader study read and analysed (2026-12-20 to 2026-12-27): analysis `bench/reader_analysis.py` with `bench/reader_stats.py`, committed before the key was opened; report of the single run `docs/reports/reader-study-2026-12-27.md`; reading files under the readers' pseudonyms in `bench/reader_readings/`; deviations and the record of the run in `docs/paper/RA-reader-protocol-freeze-2026-12-20.md`, sections 6 to 14.
 
 - Reader study: protocol 1.0 frozen on 2026-12-20 at tag `reader-protocol-1.0` (`bench/reader/PROTOCOL.md`, English; ethics committee assessment 251/26 of 2026-12-18 in section 7; freeze record in section 10). No reading had taken place. The German `PROTOKOLL.md` stays as the historical version.
