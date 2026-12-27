@@ -230,12 +230,16 @@ Limitations:
 
 ## 5. Confirmations of the readers
 
-By the first author's statement of 2026-12-27, R1, R2 and NM1 have confirmed by e-mail "as expected" what was asked:
-that no value was looked up during the reading; for R1 and R2 also the contact of 2026-12-22 in their own words, that
-no image was discussed when the computer changed hands, and whether the AP field was known and left empty on purpose.
-The e-mails are kept by the first author. The individual answers on the AP field and the dates of the e-mails are
-still to be entered here; until then the manuscript should not state more than "the readers confirmed in writing that
-no value was looked up".
+By the first author's statements of 2026-12-27, the three readers confirmed by telephone, verbally, "as expected" what
+was asked: that no value was looked up during the reading; for R1 and R2 also the contact of 2026-12-22, that no image
+was discussed when the computer changed hands, and the AP field. Calls as stated by the first author: R1 on 2026-12-26
+at 18:01, NM1 on 2026-12-26 at 19:37, R2 on 2026-12-27 at 06:01 (CET). There is no other record of the calls.
+
+The protocol (section 2) asks for one sentence by e-mail from each reader, stored with the reading files. It sets no
+deadline, so the e-mails can still be obtained. Until they exist the manuscript should say "the readers confirmed
+verbally to the first author that no value was looked up", not "in writing"; if they are not obtained, add it to the
+deviations of section 4. The readers' individual answers on the AP field are still to be entered (freeze note,
+section 13).
 
 ## 6. Open on the OIP side
 
@@ -243,7 +247,8 @@ no value was looked up".
   Zenodo bundle. They are at `bench/reader/readings/` of the OIP working copy; checksums in the freeze note, section 11.
   RA needs them to reproduce the report with `python bench/reader_analysis.py --study`.
 - Board certification and names of the readers for the author list and Methods.
-- The individual answers of the readers on the AP field (section 5).
+- The one-sentence e-mails of the three readers that the protocol asks for, and the individual answers of R1 and R2
+  on the AP field (section 5).
 - Real spend from the consoles and the Zenodo version DOI (unchanged from the confirmatory addendum).
 
 ## 7. Pointers
