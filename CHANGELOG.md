@@ -13,6 +13,8 @@ All notable changes to the specification, the reference implementation and the b
 
 ## Unreleased
 
+- Reader study read and analysed (2026-12-20 to 2026-12-27): analysis `bench/reader_analysis.py` with `bench/reader_stats.py`, committed before the key was opened; report of the single run `docs/reports/reader-study-2026-12-27.md`; reading files under the readers' pseudonyms in `bench/reader_readings/`; deviations and the record of the run in `docs/paper/RA-reader-protocol-freeze-2026-12-20.md`, sections 6 to 14.
+
 - Reader study: protocol 1.0 frozen on 2026-12-20 at tag `reader-protocol-1.0` (`bench/reader/PROTOCOL.md`, English; ethics committee assessment 251/26 of 2026-12-18 in section 7; freeze record in section 10). No reading had taken place. The German `PROTOKOLL.md` stays as the historical version.
 
 Documentation only, from the co-author review of 2026-10-23 (`docs/paper/coauthor-review-2026-10-23-actions.md`):

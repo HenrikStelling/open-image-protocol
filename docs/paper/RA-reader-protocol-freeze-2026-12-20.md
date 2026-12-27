@@ -433,3 +433,20 @@ in one sentence each (known and left empty on purpose, or not noticed).
 
 The results and what they change in the manuscript are handed to the RA session in
 `docs/paper/RA-reader-study-results-2026-12-27.md`.
+
+## 14. Reading files published (2026-12-27)
+
+On the first author's word of 2026-12-27 the three reading files are published under the readers' pseudonyms, as
+section 7 of the protocol says: `bench/reader_readings/R1.csv`, `R2.csv` and `NM1.csv`, with a `README.md`. They are
+byte-identical copies of the files the analysis ran on (checksums as in section 11). The folder lies outside
+`bench/reader/`, which stays identical to the tag `reader-protocol-1.0`.
+
+- Before publication every free-text comment and every non-numeric column was listed and read: the files hold the
+  pseudonym, the role, answers, measurements, timestamps and the readers' short clinical remarks, and no name, address
+  or image data.
+- Check of the copies: the analysis run on `bench/reader_readings/` gives the same result as the report of section 12
+  in every value; only the run's time and commit differ.
+- From the repository alone the report's sections on agreement, human reference against the package, AP, marker and
+  scintigrams can be reproduced. The re-scoring also needs the paper's run directories from the Zenodo bundle.
+- The CSV exports the readers made from the sheet are backups and are not published (section 7).
+- Not yet done: the files in the next version of the Zenodo data bundle.
