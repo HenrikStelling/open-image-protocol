@@ -243,9 +243,10 @@ section 13).
 
 ## 6. Open on the OIP side
 
-- Publication of the three reading files under the pseudonyms (protocol section 7): not yet in the repository or the
-  Zenodo bundle. They are at `bench/reader/readings/` of the OIP working copy; checksums in the freeze note, section 11.
-  RA needs them to reproduce the report with `python bench/reader_analysis.py --study`.
+- The three reading files are published under the pseudonyms since 2026-12-27 at `bench/reader_readings/` (checksums
+  in the freeze note, section 11; `README.md` in the folder). RA reproduces the report with
+  `python bench/reader_analysis.py --study --readings bench/reader_readings`; the re-scoring also needs the paper's run
+  directories under `bench/results/`. Not yet in the Zenodo bundle.
 - Board certification and names of the readers for the author list and Methods.
 - The one-sentence e-mails of the three readers that the protocol asks for, and the individual answers of R1 and R2
   on the AP field (section 5).
