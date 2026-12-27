@@ -451,8 +451,8 @@ byte-identical copies of the files the analysis ran on (checksums as in section 
 - The CSV exports the readers made from the sheet are backups and are not published (section 7).
 - Zenodo: the supplement `oip-bench-reader-study-2026-12.zip` was built on 2026-12-27 by
   `scripts/export_reader_bundle.py` (readings, protocol, item list, key, reader sheet, registration text, the report
-  and this note; no image; 0.28 MB; sha256 of this build
-  1e550fc4dbd56d88b7049a7e5e721a12e62c39d8b0cf7cb8ac5e4629ad560457). The script refuses to build if a reading file or
+  and this note; no image; 0.28 MB; its `MANIFEST.json` lists the checksum of every file). The script refuses to build
+  if a reading file or
   the report differs from the checksums of sections 11 and 12, or if `bench/reader/` differs from the tag. The
   confirmatory supplement was rebuilt the same day; against the build of 2026-11-17 only the run report differs (its
   edit of 2026-11-22), the ten run directories are unchanged. The upload is the first author's; the DOI of the new
