@@ -406,3 +406,30 @@ Computed after the first run, not by the script, to explain that result (`~/oip-
 descriptive): the package CTR lies within the scoring tolerance of 0.05 of the human reference on 95 of 98 VinDr
 images and on 35 of 44 NIH images (PA 26 of 29, AP 9 of 15); the package cardiac width lies within 10 percent on 78
 of 81 images. Of the six NIH images that both readers marked not assessable, four are AP and two are PA.
+
+## 13. Confirmations of the readers (2026-12-27)
+
+By the first author's statements of 2026-12-27, the three readers confirmed by telephone, verbally, "as expected" what
+was asked of them: that no value was looked up during the reading; for R1 and R2 also the contact of 2026-12-22
+(section 8), that no image was discussed when the computer changed hands, and the AP field (section 10).
+
+| Reader | Confirmation by telephone, as stated by the first author |
+|---|---|
+| R1 | 2026-12-26, 18:01 CET |
+| NM1 | 2026-12-26, 19:37 CET |
+| R2 | 2026-12-27, 06:01 CET |
+
+There is no record of these calls other than the first author's statement. An earlier wording of this section said
+"by e-mail"; that was this note's assumption and is corrected here.
+
+How this stands to the protocol. Section 2 says that after finishing "each reader confirms in one sentence by e-mail
+that no value was looked up; the confirmations are stored with the reading files". The protocol sets no deadline, so
+the sentence can still be met: each reader sends the one sentence by e-mail, and the e-mails are stored with the
+reading files by the first author (not in the repository, because they carry names). Until they exist the manuscript
+says "confirmed verbally to the first author", and if they are not obtained, this is a deviation to be named.
+
+Still to be entered: whether the e-mails were obtained, with their dates, and for R1 and R2 the answer on the AP field
+in one sentence each (known and left empty on purpose, or not noticed).
+
+The results and what they change in the manuscript are handed to the RA session in
+`docs/paper/RA-reader-study-results-2026-12-27.md`.
