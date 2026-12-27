@@ -406,3 +406,15 @@ Computed after the first run, not by the script, to explain that result (`~/oip-
 descriptive): the package CTR lies within the scoring tolerance of 0.05 of the human reference on 95 of 98 VinDr
 images and on 35 of 44 NIH images (PA 26 of 29, AP 9 of 15); the package cardiac width lies within 10 percent on 78
 of 81 images. Of the six NIH images that both readers marked not assessable, four are AP and two are PA.
+
+## 13. Confirmations of the readers (2026-12-27)
+
+By the first author's statement of 2026-12-27, R1, R2 and NM1 have confirmed by e-mail, "as expected", what was asked
+of them: that no value was looked up during the reading; for R1 and R2 also the contact of 2026-12-22 in their own
+words (section 8), that no image was discussed when the computer changed hands, and whether the AP field was known and
+left empty on purpose (section 10). The e-mails are kept by the first author and are not part of the repository.
+
+Still to be entered: the date of each e-mail and, for R1 and R2, the answer on the AP field in one sentence each.
+
+The results and what they change in the manuscript are handed to the RA session in
+`docs/paper/RA-reader-study-results-2026-12-27.md`.
