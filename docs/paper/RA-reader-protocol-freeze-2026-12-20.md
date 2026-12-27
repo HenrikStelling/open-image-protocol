@@ -344,5 +344,21 @@ replies, by the first author's statements of 2026-12-25 and 2026-12-26 and by th
 reads only `items.json` and the reading files. The analysis script is committed before it is first run on the study
 readings; its commit is named in the report.
 
+What became known on 2026-12-27 while the analysis script was prepared, before the key was opened:
+
+- To learn how the stored model replies are scored, the task-building code and the package stores were read by an
+  automated helper, not the reading files and not the key. Two facts from the packages reached the analysis this way.
+  First, all 150 radiographs carry the conventional orientation in their package (the patient's right at the left
+  image edge). Both radiologists gave exactly this answer on all 150 images of block A, which was already known from
+  the readings. The result for side orientation, complete agreement of both readers with the package, is therefore
+  known before the key was opened. Second, the scintigram packages state 20 anterior images with the patient's right
+  at the left image edge and 20 posterior images the other way round. NM1's answers are 19 and 21, so at least one
+  scintigram differs from the file convention; which one is not known.
+- No CTR, no cardiac width, no view position of an NIH image and no activity side from a package or the key was seen.
+- The script was checked without any reading: scoring the stored replies of the paper runs against the package truth
+  reproduces all 264 cells of the paper's per-task table (`docs/paper/paper-stats-scorer-0.3.json`).
+- The decisions of sections 9 and 10 were taken on 2026-12-25 and concern CTR and the view position, which this does
+  not touch.
+
 Still to come: the confirmations by e-mail of R1, R2 and NM1 (no value looked up; for R1 and R2 also the contact of
 2026-12-22 and the AP field, sections 8 and 10).
