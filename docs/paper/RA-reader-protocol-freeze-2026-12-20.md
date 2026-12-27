@@ -455,5 +455,9 @@ byte-identical copies of the files the analysis ran on (checksums as in section 
   if a reading file or
   the report differs from the checksums of sections 11 and 12, or if `bench/reader/` differs from the tag. The
   confirmatory supplement was rebuilt the same day; against the build of 2026-11-17 only the run report differs (its
-  edit of 2026-11-22), the ten run directories are unchanged. The upload is the first author's; the DOI of the new
-  version is entered here afterwards. The real spend is still missing in the confirmatory run report.
+  edit of 2026-11-22), the ten run directories are unchanged. The real spend is still missing in the confirmatory run report.
+- The new version of the data bundle is version v0.3.0 in the line of https://doi.org/10.5281/zenodo.23040047
+  (decision of the first author, 2026-12-27). DOI reserved on 2026-12-27: 10.5281/zenodo.25677540; it is registered
+  when the first author publishes the version. It holds the files of the v0.2.1 bundle unchanged (first published as
+  https://doi.org/10.5281/zenodo.23500611, which their own README and manifest name), the confirmatory supplement and
+  the reader-study supplement, both rebuilt with the reserved DOI.
