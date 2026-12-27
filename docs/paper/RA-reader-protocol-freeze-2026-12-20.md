@@ -450,8 +450,10 @@ byte-identical copies of the files the analysis ran on (checksums as in section 
   scintigrams can be reproduced. The re-scoring also needs the paper's run directories from the Zenodo bundle.
 - The CSV exports the readers made from the sheet are backups and are not published (section 7).
 - Zenodo: the supplement `oip-bench-reader-study-2026-12.zip` was built on 2026-12-27 by
-  `scripts/export_reader_bundle.py` (readings, protocol, item list, key, reader sheet, registration text, the report
-  and this note; no image; 0.28 MB; its `MANIFEST.json` lists the checksum of every file). The script refuses to build
+  `scripts/export_reader_bundle.py` (readings, protocol, item list, key, reader sheet, registration text and the
+  report; no image; its `MANIFEST.json` lists the checksum of every file). This note and the handover for the paper are
+  not copied into the archive, because they are still being completed (section 13); the archive says that the reading
+  deviated from the registered protocol and points to this note in the repository. The script refuses to build
   if a reading file or
   the report differs from the checksums of sections 11 and 12, or if `bench/reader/` differs from the tag. The
   confirmatory supplement was rebuilt the same day; against the build of 2026-11-17 only the run report differs (its

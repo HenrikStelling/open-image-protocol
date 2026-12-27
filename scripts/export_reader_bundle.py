@@ -6,9 +6,10 @@ Produces dist/oip-bench-reader-study-2026-12/ with
   readings/R1.csv, R2.csv, NM1.csv, README.md   the reading files under the readers' pseudonyms (bench/reader_readings)
   protocol/                                     the frozen protocol, the item list with the checksum of every image shown,
                                                 the key, the one-page reader sheet and the text of the OSF registration
-  reports/                                      the unedited output of the single analysis run (md, json), the record of the
-                                                reading and its deviations, and the handover with the tables for the paper
+  reports/                                      the unedited output of the single analysis run (md, json)
   MANIFEST.json, README.md
+The record of the reading with the deviations from the registered protocol, and the handover for the paper, are living
+documents of the repository; the archive does not copy them and points to them instead.
 and one zip next to it. No image is bundled: the VinDr-CXR renders may not be redistributed, and the NIH and bone-scan
 packages are in the main bundle. Nothing is uploaded; the author adds the zip to a new version of the data bundle on Zenodo.
 """
@@ -35,7 +36,7 @@ DOCS = {
     "readings": ["bench/reader_readings/R1.csv", "bench/reader_readings/R2.csv", "bench/reader_readings/NM1.csv", "bench/reader_readings/README.md"],
     "protocol": ["bench/reader/PROTOCOL.md", "bench/reader/items.json", "bench/reader/set_key.json", "bench/reader/leserinformation.pdf",
                  "docs/paper/osf-form-text-reader-protocol-1.0.md"],
-    "reports": [*REPORT, "docs/paper/RA-reader-protocol-freeze-2026-12-20.md", "docs/paper/RA-reader-study-results-2026-12-27.md"],
+    "reports": [*REPORT],
 }
 
 
@@ -75,7 +76,7 @@ def main() -> None:
                           "VinDr-CXR pixels and renders are Kaggle competition data and are not redistributed; the NIH and bone-scan packages are in the main bundle.",
                           "The reading files are append-only and unedited: every revision is a row, the practice block is included, the analysis uses the latest revision.",
                           "The analysis ran once, at the commit named here, after it had been committed and tested on synthetic files; `reports/reader-study-2026-12-27.md` is its unedited output.",
-                          "Deviations from the registered protocol (no third reader, a contact between the readers, statistics not defined, the AP field, the form of the readers' confirmations) are recorded in `reports/RA-reader-protocol-freeze-2026-12-20.md`, sections 6 to 14.",
+                          "The reading deviated from the registered protocol in several points. The record of the reading and of every deviation is kept in the repository, not in this archive, because it is still being completed: `docs/paper/RA-reader-protocol-freeze-2026-12-20.md` (sections 6 to 14); the results as handed to the manuscript: `docs/paper/RA-reader-study-results-2026-12-27.md`.",
                           "`protocol/set_key.json` holds local paths of the machine the set was built on; the package directory names in them identify the packages."]}
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1))
     (out / "README.md").write_text(f"""# OIP-Bench reader study, 2026-12 (supplement to the data bundle)
@@ -90,8 +91,12 @@ before the first reading: {REGISTRATION} (DOI {REGISTRATION_DOI}). Built {manife
 - `protocol/`: `PROTOCOL.md` (frozen), `items.json` (every item with the checksum of the image shown), `set_key.json` (item to
   package, package values; the readers did not see it), the one-page reader sheet (German) and the text of the OSF registration.
 - `reports/`: `reader-study-2026-12-27.md` and `.json` (unedited output of the single run of `bench/reader_analysis.py` at commit
-  {ANALYSIS_COMMIT[:7]}), `RA-reader-protocol-freeze-2026-12-20.md` (freeze, ethics wording, the reading, deviations, the run) and
-  `RA-reader-study-results-2026-12-27.md` (results and tables as handed to the manuscript).
+  {ANALYSIS_COMMIT[:7]}).
+
+The reading deviated from the registered protocol in several points. The record of the reading and of every deviation is kept
+in the repository, not in this archive, because it is still being completed: `docs/paper/RA-reader-protocol-freeze-2026-12-20.md`
+(sections 6 to 14). The results as handed to the manuscript: `docs/paper/RA-reader-study-results-2026-12-27.md`. Read them at
+repository commit {commit} or later.
 
 No image is bundled. VinDr-CXR pixels are not redistributed; the NIH and bone-scan packages are in the main bundle.
 
