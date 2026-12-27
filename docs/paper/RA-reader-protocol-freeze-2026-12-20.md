@@ -362,3 +362,47 @@ What became known on 2026-12-27 while the analysis script was prepared, before t
 
 Still to come: the confirmations by e-mail of R1, R2 and NM1 (no value looked up; for R1 and R2 also the contact of
 2026-12-22 and the AP field, sections 8 and 10).
+
+## 12. First run of the analysis on the study readings (2026-12-27)
+
+The key was opened with this run. It was started by the first author's word on 2026-12-27, after sections 9, 10 and
+11 and the analysis script were on the main branch.
+
+| Item | Value |
+|---|---|
+| Time | 2026-12-27 05:35 CET |
+| Command | `python bench/reader_analysis.py --study` |
+| Commit of the script | f90a19e3fa9d1178c082367849f922a150e402d3, working tree clean |
+| Reading files | checksums as in section 11 |
+| Report | `docs/reports/reader-study-2026-12-27.md`, sha256 b44b68862418e8a41acad46f7e62e0444aa75a61c19103e15b483244e6dff368 |
+| Data of the report | `docs/reports/reader-study-2026-12-27.json`, sha256 296d42e3f6419bd9f534b4324b393661564fc224fb0d24a0389be5ec612d332e |
+
+The report is the output of this first run, unedited. Results in short (all numbers are in the report):
+
+- Inter-reader agreement: ICC(2,1) for CTR 0.948 (VinDr, 98 images) and 0.978 (NIH, 44 images), for the cardiac width
+  in millimetres 0.954 (81 images). Side orientation and marker: the same answer from both radiologists on every
+  image; no marker was seen on any of the 82 masked images.
+- Human reference against the package: VinDr CTR concordance 0.917, mean difference -0.005, limits of agreement
+  -0.044 to +0.034; cardiac width 0.934, the readers 2.0 mm wider on average. NIH CTR 0.776, limits -0.098 to +0.094.
+- AP (section 10): by the dataset 19 of the 50 NIH images are AP, none was flagged. Human against package CTR: PA
+  0.892 (29 images), AP 0.185 (15 images).
+- Re-scoring, mean over the eleven models, package truth against human reference: with the full file VinDr CTR 98.0
+  to 95.1 percent, cardiac width 99.0 to 95.3 percent, NIH CTR 98.1 to 76.7 percent. With the image alone the means
+  hardly move (VinDr CTR 55.3 to 55.9, cardiac width 47.3 to 45.5, NIH CTR 46.7 to 45.2); single models move by up to
+  9 points on VinDr and 18 points on NIH. Side orientation is unchanged.
+- Bounds of section 9: the lower and the upper bound of a cell lie at most 4.1 points apart. The gain from the full
+  file over the image alone is positive for all eleven models on CTR and cardiac width, also when the lower bound
+  with the file is set against the upper bound without it.
+- Scintigrams: view as in the file on 40 of 40, side on 39 of 40; activity side against the pixel count: same side on
+  4 of 8, the opposite side on 1, "no clear difference" on 3.
+
+What follows for the paper (protocol section 6, item 3: a statement that changes is reported and the framing is
+adjusted). The statement that models reach about 100 percent on the measurement tasks with the full file holds
+against the package truth only. With the file the models repeat the package value, so against the human reference
+they are as good as the segmentation: about 95 percent on VinDr, about 77 percent on NIH. The statement that the file
+improves every model stands.
+
+Computed after the first run, not by the script, to explain that result (`~/oip-bench/_tools/reader_followup.py`,
+descriptive): the package CTR lies within the scoring tolerance of 0.05 of the human reference on 95 of 98 VinDr
+images and on 35 of 44 NIH images (PA 26 of 29, AP 9 of 15); the package cardiac width lies within 10 percent on 78
+of 81 images. Of the six NIH images that both readers marked not assessable, four are AP and two are PA.

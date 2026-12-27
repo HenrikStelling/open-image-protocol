@@ -293,6 +293,13 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   the way: "the latest run per model and condition" no longer means the paper runs, because later repeat runs reused
   the paper packages and the same condition names; anything that re-reads the paper results must stop at run
   directories dated 2026-09-22.
+- 2026-12-27 — The reader analysis ran once on the study readings; the key is open. The two radiologists agree
+  closely with each other, and the file's benefit holds for every model. One sentence of the story changes: "with
+  the full file the models are right about the measurements" was true against the package's own values only. With
+  the file a model repeats the package value, so against the radiologists it is exactly as good as the segmentation
+  behind that value: about 95 in 100 on the VinDr images, about 77 in 100 on the NIH images, and weakest on the NIH
+  images taken a.p. This belongs under lesson C: a measurement is only as good as its truth. The report is
+  `docs/reports/reader-study-2026-12-27.md`; the freeze note, section 12, records the run.
 
 ---
 
