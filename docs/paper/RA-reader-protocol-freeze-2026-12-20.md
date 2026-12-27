@@ -450,10 +450,18 @@ byte-identical copies of the files the analysis ran on (checksums as in section 
   scintigrams can be reproduced. The re-scoring also needs the paper's run directories from the Zenodo bundle.
 - The CSV exports the readers made from the sheet are backups and are not published (section 7).
 - Zenodo: the supplement `oip-bench-reader-study-2026-12.zip` was built on 2026-12-27 by
-  `scripts/export_reader_bundle.py` (readings, protocol, item list, key, reader sheet, registration text, the report
-  and this note; no image; 0.28 MB; its `MANIFEST.json` lists the checksum of every file). The script refuses to build
+  `scripts/export_reader_bundle.py` (readings, protocol, item list, key, reader sheet, registration text and the
+  report; no image; its `MANIFEST.json` lists the checksum of every file). This note and the handover for the paper are
+  not copied into the archive, because they are still being completed (section 13); the archive says that the reading
+  deviated from the registered protocol and points to this note in the repository. The script refuses to build
   if a reading file or
   the report differs from the checksums of sections 11 and 12, or if `bench/reader/` differs from the tag. The
   confirmatory supplement was rebuilt the same day; against the build of 2026-11-17 only the run report differs (its
-  edit of 2026-11-22), the ten run directories are unchanged. The upload is the first author's; the DOI of the new
-  version is entered here afterwards. The real spend is still missing in the confirmatory run report.
+  edit of 2026-11-22), the ten run directories are unchanged. The real spend is still missing in the confirmatory run report.
+- The new version of the data bundle is version v0.3.0 in the line of https://doi.org/10.5281/zenodo.23040047
+  (decision of the first author, 2026-12-27), published by the first author on 2026-12-27:
+  https://doi.org/10.5281/zenodo.25677540 (all versions: https://doi.org/10.5281/zenodo.23040046). It holds the files
+  of the v0.2.1 bundle unchanged (first published as https://doi.org/10.5281/zenodo.23500611, which their own README
+  and manifest name), the confirmatory supplement and the reader-study supplement, both built with this DOI. Checked
+  against the public record after publication: eleven files, 135,427,884 bytes, every md5 equal to the built file;
+  the DOI resolves to the record and the record is the latest version of its line.
