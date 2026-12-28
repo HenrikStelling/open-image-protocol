@@ -13,6 +13,8 @@ All notable changes to the specification, the reference implementation and the b
 
 ## Unreleased
 
+- Review answers (2026-12-28): `docs/paper/RA-review-answers-2026-12-28.md` answers the points of an independent referee report on the Lancet draft that need this repository. Post hoc re-tabulations of frozen replies in `bench/review_sensitivity.py` (report `docs/reports/review-sensitivity-2026-12-28.md`); no model call, frozen code unchanged. Found on the way: 44 of the 80 confirmatory packages name the image's true findings in the reference file (radiologist box rows from the conversion store; the draw script has no leak check), which confounds the registered wrong-label results; the scorer counts labels that glm-5.3-flash names only to reject as adopted. Pixel-side orientation check run on 90 further images (`docs/reports/orientation-pixel-check-confirm-90-2026-12-28.md`).
+
 - Data bundle v0.3.0 published on Zenodo (2026-12-27): https://doi.org/10.5281/zenodo.25677540, in the line of the v0.2.0 bundle (all versions 10.5281/zenodo.23040046). It adds the confirmatory round (`scripts/export_confirmatory_bundle.py`) and the reader study (`scripts/export_reader_bundle.py`) to the unchanged v0.2.1 files.
 
 - Reader study read and analysed (2026-12-20 to 2026-12-27): analysis `bench/reader_analysis.py` with `bench/reader_stats.py`, committed before the key was opened; report of the single run `docs/reports/reader-study-2026-12-27.md`; reading files under the readers' pseudonyms in `bench/reader_readings/`; deviations and the record of the run in `docs/paper/RA-reader-protocol-freeze-2026-12-20.md`, sections 6 to 14.

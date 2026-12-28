@@ -23,6 +23,12 @@ radiologist boxes whose measurement names carried the finding class ("Long axis 
 only (anatomy regions, CTR, mm widths), and a keyword leak check runs after generation. Understanding-task results from
 that first run stand (they do not depend on boxes): gemma4 e4b raw 61 % → ctx 99 % → annot 99 % (n = 118 gating items).
 
+Broken once more (found 2026-12-28): the confirmatory set was drawn by `bench/confirm/draw_set.py` from the conversion store,
+whose packages carry the box rows, and that script has no leak check. 44 of the 80 confirmatory files name the image's true
+findings. The script is frozen and stays as it is; the consequence for the registered wrong-label results is written up in
+`docs/paper/RA-review-answers-2026-12-28.md`, section 0.1. Any script that stages a benchmark set must run the keyword leak
+check of `scripts/make_bench_set.py` on what it stages.
+
 ## One cloud model at a time (2026-09-28)
 `bench/run.py` takes an exclusive file lock (`~/.config/oip/ollama-cloud.lock`, `bench/cloudlock.py`) before it starts an
 Ollama cloud model and holds it until that model's rows are done; a second runner, from any lane or any Claude session, waits
