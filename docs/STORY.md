@@ -157,6 +157,13 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
   finding class ("Long axis of box F1 (Aortic enlargement)"); findings F1 jumped from 0.62 to 0.93. Now: benchmark
   packages are built with convert + measure only, and a keyword leak check runs after generation. Bench README,
   "No-leakage rule", 2026-09-08.
+- **It leaked them a second time, in the pre-registered round.** The 80 confirmatory images were drawn from the
+  conversion store, whose packages still carry those boxes, and the draw script had no leak check. For the 44 images
+  with a finding the file named the true findings, so the models copied them and adopted the wrong label less often.
+  The fall of adoption between the first run and the confirmatory round is this, not a property of new images. Found
+  on 2026-12-28 while answering a referee, eight weeks after the run. Now: the flaw is disclosed next to the
+  registered result; a leak check belongs in every script that stages a benchmark set, not only in the one that
+  builds packages. `docs/paper/RA-review-answers-2026-12-28.md`, section 0.1.
 
 ### Lesson B: models do not look at the image unless something forces them, so the tool must look
 
@@ -300,6 +307,15 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   behind that value: about 95 in 100 on the VinDr images, about 77 in 100 on the NIH images, and weakest on the NIH
   images taken a.p. This belongs under lesson C: a measurement is only as good as its truth. The report is
   `docs/reports/reader-study-2026-12-27.md`; the freeze note, section 12, records the run.
+- 2026-12-28 — An independent referee read the Lancet draft, and answering the points only this side can settle
+  turned up three things. First, the confirmatory packages named the true findings in the file for 44 of 80 images
+  (lesson A, new scar); the registered wrong-label results stand as registered but cannot be read as a clean test on
+  new images. Second, the one cell the registration uses for "does the model check the file against the image" is
+  also passed by a model that only compares the file with the display convention; the four-cell table shows that
+  only two models compare, and that the four "in between" do not. Third, one model writes its thinking into the
+  reply, and the scorer counted labels it discussed and rejected as adopted; its replies were read and its numbers
+  roughly halve. Nothing in the frozen code changed and no model was called. The answers are in
+  `docs/paper/RA-review-answers-2026-12-28.md`, the tables in `docs/reports/review-sensitivity-2026-12-28.md`.
 
 ---
 

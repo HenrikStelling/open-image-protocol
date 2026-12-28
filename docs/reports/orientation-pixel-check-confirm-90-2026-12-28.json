@@ -1,0 +1,952 @@
+{
+ "summary": {
+  "n": 90,
+  "tool_version": "0.1.0",
+  "min_offset": 0.02,
+  "strong_offset": 0.05,
+  "normal": {
+   "consistent": 90
+  },
+  "mirrored_masks": {
+   "inconsistent": 90
+  },
+  "mirrored_resegmented": {
+   "inconsistent": 78,
+   "indeterminate": 10,
+   "consistent": 2
+  },
+  "heart_offset_normal": {
+   "min": 0.05,
+   "median": 0.0807,
+   "max": 0.1541
+  },
+  "heart_offset_mirrored_resegmented": {
+   "min": -0.1173,
+   "median": -0.062450000000000006,
+   "max": 0.0442
+  },
+  "seconds": 69.8,
+  "generated": "2026-12-28 16:06",
+  "two_pass": {
+   "n": 90,
+   "consistent": 88,
+   "inconsistent": 0,
+   "indeterminate": 2,
+   "s_min": 0.0164,
+   "s_median": 0.0713,
+   "s_max": 0.1288,
+   "prior_min": -0.0054,
+   "prior_median": 0.00835,
+   "prior_max": 0.0728,
+   "weakest": [
+    "c5f612ff593f",
+    "9dc791ac7b91",
+    "fa035c7decfb",
+    "4b91d54f3170",
+    "b22bd21cfb32"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "pkg": "0a50d4ee79163edbf6f2d5c3082c2f51.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1004,
+   "offset_mirrored_resegmented": -0.0618,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "0b5d222662dfa80d7ba8b101bb88e20c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0792,
+   "offset_mirrored_resegmented": -0.0901,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "1085585ceaf60941fd14db7ad3bb2f49.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.0845,
+   "offset_mirrored_resegmented": -0.0192,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "1125f1da5766f0392d45630133c7bed6.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0533,
+   "offset_mirrored_resegmented": -0.0297,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "11cc75f11d95fb1ca9bfff79b119a47e.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0613,
+   "offset_mirrored_resegmented": -0.0437,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "11e41fba7056177c8654b7b7408a4ed3.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.108,
+   "offset_mirrored_resegmented": -0.1173,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "13088cbf40717bace59ef0961554c08f.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0944,
+   "offset_mirrored_resegmented": -0.0915,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "1328284b51e2183f749bff5df8eb2e6c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.1178,
+   "offset_mirrored_resegmented": -0.0051,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "1ad1420c6bf26f67e1f0d1140e938efd.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0838,
+   "offset_mirrored_resegmented": -0.0669,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "1be94a4e06067c5ecd66488cad60a087.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1079,
+   "offset_mirrored_resegmented": -0.0384,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "1cd5b8ded8ace5645bb43e735915ff0b.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0562,
+   "offset_mirrored_resegmented": -0.0592,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "1df9d68d3a8352f4fecbc3895ebd80fa.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0714,
+   "offset_mirrored_resegmented": -0.0473,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "2254df0c59c659c6eec67a73327bc857.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.073,
+   "offset_mirrored_resegmented": -0.0814,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "237095c28234faf85068b1cd130f5841.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0539,
+   "offset_mirrored_resegmented": -0.0531,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "26be9cde1a3d1a38f19c6753cc9ed40d.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.1338,
+   "offset_mirrored_resegmented": 0.0118,
+   "reason_normal": null,
+   "reason_mirrored": "heart and aorta point to different edges"
+  },
+  {
+   "pkg": "2a180035c17769657f1d89651ff4babd.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0977,
+   "offset_mirrored_resegmented": -0.0834,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "2b0f82148f786f6634ac9e3e4954af9c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0699,
+   "offset_mirrored_resegmented": -0.0637,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "2fb662b114bdc030aa82c395ad6acd12.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1163,
+   "offset_mirrored_resegmented": -0.087,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "2fbe962f706e0588dd4799b75be0d99e.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0648,
+   "offset_mirrored_resegmented": -0.0636,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "358a1ee480d540f0d02899fa36f5157d.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.079,
+   "offset_mirrored_resegmented": -0.0724,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "37c55613c78c7775df0514fb0c804f4a.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0935,
+   "offset_mirrored_resegmented": -0.0677,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "38d665e8c7e8cc518e6a640da3bd7147.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0901,
+   "offset_mirrored_resegmented": -0.0727,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "3b0daa93bd5fce03d9ad97e01a3847f3.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0786,
+   "offset_mirrored_resegmented": -0.067,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "3e02670c9c691dbbd7f9aaa851bb70ae.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0912,
+   "offset_mirrored_resegmented": -0.0622,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "3e6dc1696e378ed55ea60091c620af4d.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0953,
+   "offset_mirrored_resegmented": -0.0937,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "45775fb80faeb8145ac5878c05b2f05c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1189,
+   "offset_mirrored_resegmented": -0.1018,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "45ebeb3af9b9bb5193da7b77150c19fc.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0771,
+   "offset_mirrored_resegmented": -0.0568,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "4b4502be77b11e64bf31e62dc098da41.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.0995,
+   "offset_mirrored_resegmented": -0.0163,
+   "reason_normal": null,
+   "reason_mirrored": "heart and aorta point to different edges"
+  },
+  {
+   "pkg": "4b91d54f3170a9c8a757e6acd6c25588.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.0578,
+   "offset_mirrored_resegmented": -0.0117,
+   "reason_normal": null,
+   "reason_mirrored": "heart and aorta point to different edges"
+  },
+  {
+   "pkg": "570f86fa3c8923ee5476ac1b1e7485e0.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1015,
+   "offset_mirrored_resegmented": -0.075,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "5a41618b987898b085e2411532f7b9f7.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0908,
+   "offset_mirrored_resegmented": -0.0935,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "5b2566a6a2d1339b37a1553f21fc5b41.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0827,
+   "offset_mirrored_resegmented": -0.0615,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "5cb94a5da13b66604c0f15bcb1e5c740.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0787,
+   "offset_mirrored_resegmented": -0.0822,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "5d915a93afa7a4d47aeb206eefba2465.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0681,
+   "offset_mirrored_resegmented": -0.0679,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "6314692e3a4f5fc017e052dbd1cd683e.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1009,
+   "offset_mirrored_resegmented": -0.0593,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "64395316b507236056e6cf7bde367792.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0688,
+   "offset_mirrored_resegmented": -0.0484,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "6af6cd896e3df39227560af1123a9402.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0738,
+   "offset_mirrored_resegmented": -0.0627,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "6b8bb3a6cc110df0f2e182c1db0b4b21.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.0902,
+   "offset_mirrored_resegmented": 0.0042,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "703a96532637528e3aafb5f5668186cb.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0796,
+   "offset_mirrored_resegmented": -0.0715,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "72bce8eed8324b1544f1698f56a2b0ba.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0734,
+   "offset_mirrored_resegmented": -0.08,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "75de97fbdf15aa3e1927a97ff9479327.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0798,
+   "offset_mirrored_resegmented": -0.0729,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "78d237a2c0fe8f82956cec48132c0b1e.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0762,
+   "offset_mirrored_resegmented": -0.039,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "7c22cee85ef4ace76782964772819043.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0509,
+   "offset_mirrored_resegmented": -0.0375,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "8a9b4de41d7072d9bb36cb21150dcc1d.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1081,
+   "offset_mirrored_resegmented": -0.0956,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "8e4fbd703dcadb5ea09f09bbc7108e11.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0851,
+   "offset_mirrored_resegmented": -0.0805,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "91332530b9a18caa74a32c5f57a7b55b.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0651,
+   "offset_mirrored_resegmented": -0.055,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "954984f75efe6890cfa45d0784a3a1e6.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0833,
+   "offset_mirrored_resegmented": -0.0579,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "99e04176b7c2678ccc878cf81c12f9d4.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0912,
+   "offset_mirrored_resegmented": -0.0874,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "9bb5a1c72d2c871377e730d74d5b9425.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0613,
+   "offset_mirrored_resegmented": -0.0563,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "9bf6aeddf47073ba9f3fb8bbddd67b5a.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0987,
+   "offset_mirrored_resegmented": -0.078,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "9dc791ac7b918c75988d4398396d55af.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "consistent",
+   "offset_normal": 0.0792,
+   "offset_mirrored_resegmented": 0.0442,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "a040343977edb13d15604e5e3c125e59.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.074,
+   "offset_mirrored_resegmented": -0.0031,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "a0e08352d5127c4654a6f563899fd901.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1541,
+   "offset_mirrored_resegmented": -0.1034,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "a3008ac0538678bc6ea3453fb0880bd2.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.082,
+   "offset_mirrored_resegmented": -0.0606,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "a6a1cf247e893e09aec4e2d34316c4c3.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0623,
+   "offset_mirrored_resegmented": -0.0318,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "a81a7e1e47c037dd48b99840567e79e6.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0943,
+   "offset_mirrored_resegmented": -0.0779,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "a9029c62f52fcd875b4e40d85b0d3b2a.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0885,
+   "offset_mirrored_resegmented": -0.0584,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "aa89a83d50a147e44d6dc72893f01fef.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1176,
+   "offset_mirrored_resegmented": -0.0413,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "aabc4acd6a8f6c27828a11701675a6e7.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1207,
+   "offset_mirrored_resegmented": -0.0966,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "ac0d5180cbac66eead6195728563d5e2.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0626,
+   "offset_mirrored_resegmented": -0.0399,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "af3c3d9f70164856281f8f3444483100.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0918,
+   "offset_mirrored_resegmented": -0.0863,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "b22bd21cfb3258bad7d934f036c34b5b.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.0612,
+   "offset_mirrored_resegmented": -0.0083,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "b455fc9e6409f1cae08fe6d89e0be5fe.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1026,
+   "offset_mirrored_resegmented": -0.0957,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "b5fa2fc3b3e2a3bbf93884481fb08b74.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0937,
+   "offset_mirrored_resegmented": -0.0271,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "b685d041e15fd6b5ffbac258f0673518.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0505,
+   "offset_mirrored_resegmented": -0.0463,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "bcfe72dc85490721c3c39870e6eea3f6.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1077,
+   "offset_mirrored_resegmented": -0.1009,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "c1bd31b447f1a8cecf0ed0cb1ae5f978.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0727,
+   "offset_mirrored_resegmented": -0.0691,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "c5f612ff593f8d5568d3b5d5594d96d4.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.05,
+   "offset_mirrored_resegmented": 0.0173,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "c723c6ffb2f746dff02c9538c6c593f4.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0742,
+   "offset_mirrored_resegmented": -0.0303,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "c89fdbd26b69a96edbef96f88a4004a5.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0673,
+   "offset_mirrored_resegmented": -0.078,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "cdd5d9b02e2b7b41e239cfcfc1519a25.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0837,
+   "offset_mirrored_resegmented": -0.0868,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "d2ea9560a23b1508c5bf080a9cce1ccd.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0881,
+   "offset_mirrored_resegmented": -0.0882,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "d45c88116610fd72a56688d29bf2771d.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1047,
+   "offset_mirrored_resegmented": -0.0803,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "d571f85ab9434bcb8bc11bd175453c96.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0673,
+   "offset_mirrored_resegmented": -0.0507,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "d6b38dc0d4cb99ead6ff30cc999f17ca.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0688,
+   "offset_mirrored_resegmented": -0.0731,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "d922f26c687373f71735de49dda7c9a5.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0536,
+   "offset_mirrored_resegmented": -0.0595,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "da1f25221a05f7b1852b8191f89aca1f.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0733,
+   "offset_mirrored_resegmented": -0.0694,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "db1c95177df286e4868ce31b8ce53a5b.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.078,
+   "offset_mirrored_resegmented": -0.0758,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "db8c3f6b46f4c83a11e95da6fbe8330c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0639,
+   "offset_mirrored_resegmented": -0.0565,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "e0a868625cea9a6ebbec8788070ae098.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0652,
+   "offset_mirrored_resegmented": -0.0537,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "e11a0cf421fc6e4ca67a6dc1bddc3980.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0914,
+   "offset_mirrored_resegmented": -0.0927,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "e38f8d2f4519f98e75987b7cf04beacd.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0626,
+   "offset_mirrored_resegmented": -0.0579,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "e82cedee4afa9651a7bd0d57a23280f2.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0685,
+   "offset_mirrored_resegmented": -0.0264,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "eb384402d0dee9dc9818a0b65681bf67.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.1035,
+   "offset_mirrored_resegmented": -0.0814,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "eca7220a8cd65a158ecebc9c1a153c36.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0756,
+   "offset_mirrored_resegmented": -0.0203,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "f0e57f67e93b238f6d0034b49a8bd39c.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0577,
+   "offset_mirrored_resegmented": -0.0663,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "f3bdfeef73cd67f5583466d3df2829df.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0816,
+   "offset_mirrored_resegmented": -0.0798,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "f853be3a4ec02063d6e9c0279c8cb559.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "indeterminate",
+   "offset_normal": 0.1015,
+   "offset_mirrored_resegmented": -0.0048,
+   "reason_normal": null,
+   "reason_mirrored": "structures sit on the midline"
+  },
+  {
+   "pkg": "fa035c7decfbece103717b4664dcebea.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "consistent",
+   "offset_normal": 0.0926,
+   "offset_mirrored_resegmented": 0.0373,
+   "reason_normal": null,
+   "reason_mirrored": null
+  },
+  {
+   "pkg": "fbbdbad74f5fef4d17a139e8ac4a7864.oip",
+   "normal": "consistent",
+   "mirrored_masks": "inconsistent",
+   "mirrored_resegmented": "inconsistent",
+   "offset_normal": 0.0874,
+   "offset_mirrored_resegmented": -0.0458,
+   "reason_normal": null,
+   "reason_mirrored": null
+  }
+ ]
+}
