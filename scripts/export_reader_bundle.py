@@ -4,6 +4,7 @@ Usage: python scripts/export_reader_bundle.py [--out dist] [--doi DOI]
 
 Produces dist/oip-bench-reader-study-2026-12/ with
   readings/R1.csv, R2.csv, NM1.csv, README.md   the reading files under the readers' pseudonyms (bench/reader_readings)
+  readings/DATA_DICTIONARY.md                   every column, the block codes and the answer codes
   protocol/                                     the frozen protocol, the item list with the checksum of every image shown,
                                                 the key, the one-page reader sheet and the text of the OSF registration
   reports/                                      the unedited output of the single analysis run (md, json)
@@ -33,7 +34,8 @@ REPORT = {     # checksums of the run's output (freeze note, section 12)
     "docs/reports/reader-study-2026-12-27.json": "296d42e3f6419bd9f534b4324b393661564fc224fb0d24a0389be5ec612d332e",
 }
 DOCS = {
-    "readings": ["bench/reader_readings/R1.csv", "bench/reader_readings/R2.csv", "bench/reader_readings/NM1.csv", "bench/reader_readings/README.md"],
+    "readings": ["bench/reader_readings/R1.csv", "bench/reader_readings/R2.csv", "bench/reader_readings/NM1.csv", "bench/reader_readings/README.md",
+                 "bench/reader_readings/DATA_DICTIONARY.md"],
     "protocol": ["bench/reader/PROTOCOL.md", "bench/reader/items.json", "bench/reader/set_key.json", "bench/reader/leserinformation.pdf",
                  "docs/paper/osf-form-text-reader-protocol-1.0.md"],
     "reports": [*REPORT],
@@ -87,7 +89,8 @@ before the first reading: {REGISTRATION} (DOI {REGISTRATION_DOI}). Built {manife
 {('DOI: https://doi.org/' + a.doi) if a.doi else 'DOI: see the Zenodo record.'}
 
 - `readings/`: `R1.csv` ({rows['R1.csv']} rows), `R2.csv` ({rows['R2.csv']} rows), `NM1.csv` ({rows['NM1.csv']} rows), the readers' answers as the reading
-  sheet wrote them, under pseudonyms, with every revision; `README.md` explains the columns and four things to know.
+  sheet wrote them, under pseudonyms, with every revision; `README.md` says what the files are and four things to know,
+  `DATA_DICTIONARY.md` describes every column, the block codes and the answer codes.
 - `protocol/`: `PROTOCOL.md` (frozen), `items.json` (every item with the checksum of the image shown), `set_key.json` (item to
   package, package values; the readers did not see it), the one-page reader sheet (German) and the text of the OSF registration.
 - `reports/`: `reader-study-2026-12-27.md` and `.json` (unedited output of the single run of `bench/reader_analysis.py` at commit
