@@ -18,8 +18,9 @@ What the files are:
 - `item_id` is the opaque id of `bench/reader/items.json`; `bench/reader/set_key.json` maps it to the package.
   `image_sha256` is the checksum of the image that was shown. Lengths are in pixels of the source grid; `ctr` is the
   ratio the sheet computed; a stored `ctr` is ignored when `not_assessable` is 1.
-- `ts_utc` is the time the server received the row, `secs` the time since the image was opened. Comments are the
-  readers' own words (German).
+- `ts_utc` is the time of the write by the clock of the reader's browser, `secs` the time since the sheet displayed
+  the image. Comments are the readers' own words (German). `DATA_DICTIONARY.md` describes every column, the block
+  codes and the answer codes.
 - The files contain no image data and no personal data beyond the pseudonym and the role.
 
 Things to know before using them (details in `docs/paper/RA-reader-protocol-freeze-2026-12-20.md`):

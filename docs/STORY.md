@@ -164,6 +164,14 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
   on 2026-12-28 while answering a referee, eight weeks after the run. Now: the flaw is disclosed next to the
   registered result; a leak check belongs in every script that stages a benchmark set, not only in the one that
   builds packages. `docs/paper/RA-review-answers-2026-12-28.md`, section 0.1.
+- **The public record carried the reference answers.** A run directory holds the replies and, next to them, the task
+  list, and the task list holds the reference answer of every task. For the finding tasks on VinDr-CXR that answer is
+  the image's label set from the competition's training file, and the competition rules do not allow passing it on.
+  Every version of the data record since September held it: 119 images in v0.2.0 and v0.2.1, 199 in v0.3.0, which
+  also held the box rows of the confirmatory packages. The repository said in one sentence that the labels were not
+  in the bundle; no tool had ever looked. Found on 2026-12-29, when a second look at the record searched with the
+  finding names of each image and not only for the box rows. Now: `scripts/check_record_competition_data.py` reads
+  every file meant for the record, and the script that assembles a version refuses a file that does not pass.
 
 ### Lesson B: models do not look at the image unless something forces them, so the tool must look
 
@@ -316,6 +324,14 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   reply, and the scorer counted labels it discussed and rejected as adopted; its replies were read and its numbers
   roughly halve. Nothing in the frozen code changed and no model was called. The answers are in
   `docs/paper/RA-review-answers-2026-12-28.md`, the tables in `docs/reports/review-sensitivity-2026-12-28.md`.
+- 2026-12-29 — The public data record was checked for VinDr-CXR competition data before a new version is built.
+  The box rows of the confirmatory round were where they had been reported, but the larger find was older: the task
+  lists of every VinDr run carry each image's label set as the reference answer, so all three published versions
+  held labels of single images (lesson A, new scar). A tool now reads every file meant for the record, and a version
+  is assembled by one script that leaves out whatever does not pass; applied without editing any file, that takes
+  every run on VinDr images with a finding task out of the open record. What the open record finally holds, and
+  whether a form of those runs without the reference answers is published, is the authors' decision and is not
+  settled here. The reading files of the reader study gained a data dictionary.
 
 ---
 

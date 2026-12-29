@@ -46,6 +46,8 @@ Expected: 56 tests pass; the synthetic DX phantom reports CTR 0.4647, heart 130.
 
 The benchmark's dataset is the set of frozen model replies. They are published on Zenodo (DOI: see README, "Data and code availability") as `oip-bench-replies-<tag>.zip`, built by `scripts/export_release_bundle.py`; the RA study that produced the paper holds an identical, hashed copy.
 
+From v0.4.0 the record is assembled by `scripts/export_record_version.py`, and a file enters it only if `scripts/check_record_competition_data.py` finds no VinDr-CXR competition data in it. The run directories on VinDr-CXR images with a finding task do not pass, because their task lists carry the label set of each image; they are left out whole. The record then holds the runs on NIH ChestX-ray14 and the bone scans and the post-hoc runs, and its manifest lists the checksum of every file of every run directory. The commands below need all 41 run directories of the paper run; the README of the record version says how to obtain the ones that are left out.
+
 ```bash
 unzip oip-bench-replies-v0.2.0.zip -d bench/results/        # one directory per run: results.jsonl + tasks.json (+ run_meta.json from 2026-09-26)
 .venv/bin/python bench/report.py                             # -> docs/reports/pilot-ollama-report.md (the scoreboard)
@@ -87,7 +89,7 @@ export OIP_BENCH_DIR=~/oip-bench
 .venv/bin/python scripts/bonescan_to_oip.py 40 $OIP_BENCH_DIR/bonescan       # 20 anterior + 20 posterior views, balanced by class, seed 0
 ```
 
-The paper's packages were built without `SOURCE_DATE_EPOCH`, so `identity.package_id` and `identity.created` differ from yours; pixels, renders, masks, measurements and `context.md` must match the sha256 values in the bundle's `packages_manifest.json`. The VinDr images and labels are Kaggle competition data and are not in the bundle; the bundle carries the full NIH and bone-scan packages and, for VinDr, the manifests, `context.md` and measurement files only.
+The paper's packages were built without `SOURCE_DATE_EPOCH`, so `identity.package_id` and `identity.created` differ from yours; pixels, renders, masks, measurements and `context.md` must match the sha256 values in the bundle's `packages_manifest.json`. The VinDr images are Kaggle competition data and are not in the bundle; the bundle carries the full NIH and bone-scan packages and, for VinDr, the manifests, `context.md` and measurement files only. The VinDr labels of single images are competition data as well: the record versions v0.2.0 to v0.3.0 held them in the task lists of the VinDr runs (the reference answers of the finding tasks), and from v0.4.0 these run directories are not in the record.
 
 ## D. New benchmark runs
 
