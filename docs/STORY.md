@@ -175,6 +175,12 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
   every file meant for the record, and a version states in its manifest and README what the tool found. The first
   author decided on 2026-12-30 to keep these files in the record (delta of that day); the first draft of v0.4.0,
   which left them out, was not published.
+- **The check that reads every file did not read PDFs.** `scripts/check_record_competition_data.py` took a PDF for
+  binary data and counted it as "not text". Two PDFs in published archives (the registered pre-registration and the
+  reader information) had therefore never been read by it. Found on 2026-12-30, when the extended tables of the
+  article were to enter the record as a PDF. Now: the script reads a PDF as its text and counts embedded images; the
+  build stops on a PDF that embeds images or cannot be read, so that a person looks first. In the two older PDFs and
+  in the extended tables it finds nothing.
 
 ### Lesson B: models do not look at the image unless something forces them, so the tool must look
 
@@ -357,6 +363,10 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   `docs/paper/RA-data-record-v0.4.0-additive-2026-12-30.md`.
 - 2026-12-30, later — Data record v0.4.0 is published: https://doi.org/10.5281/zenodo.25787416, sixteen files, the public record
   compared with the local files. The DOI is in the README, the citation file and the note for the manuscript side.
+- 2026-12-30, v0.4.1 — The article's extended tables (one PDF, built on the manuscript side) are to enter the record:
+  v0.4.1 is v0.4.0 byte for byte plus that PDF, a manifest and a README; the analysis package stays the one of v0.4.0.
+  `scripts/export_record_version.py --extended-tables` builds it, and the check now reads PDFs (new scar under
+  lesson A). The counts about VinDr-CXR images are those of v0.4.0. Built as a draft, not uploaded.
 
 ---
 
