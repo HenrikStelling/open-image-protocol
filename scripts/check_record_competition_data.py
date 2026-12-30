@@ -18,11 +18,14 @@ What is looked for, per file
   package files files below a directory `<image id>.oip/` that name a true finding of that image
   text lines    lines of other text files that carry an image id (or the first 8 or more characters of one) and a true
                 finding of that image
+  PDF           a PDF is read as its text (`pdftotext -layout`, poppler) and checked like a text file; raster images
+                embedded in it are counted (`pdfimages -list`) and reported as `images_other`, because the script cannot
+                tell what they show. Without poppler a PDF is counted as "pdf, not read".
 
 --strict exits with status 1 if anything but model output (`reply`) was found.
 """
 from __future__ import annotations
-import argparse, collections, csv, json, os, re, sys, zipfile
+import argparse, collections, csv, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 MARK = re.compile(r"\(radiologist R\d+\)")
@@ -67,6 +70,17 @@ def image_kind(name: str, head: bytes) -> str | None:
     return None
 
 
+def pdf_text(data: bytes) -> tuple[str | None, int]:
+    """Text of a PDF and the number of raster images embedded in it; (None, 0) if poppler is not installed."""
+    if not (shutil.which("pdftotext") and shutil.which("pdfimages")):
+        return None, 0
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "in.pdf"; f.write_bytes(data)
+        text = subprocess.run(["pdftotext", "-layout", str(f), "-"], capture_output=True, check=True).stdout.decode("utf-8", "replace")
+        listing = subprocess.run(["pdfimages", "-list", str(f)], capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    return text, max(0, len(listing.splitlines()) - 2)
+
+
 class Scan:
     def __init__(self, labels: dict[str, frozenset[str]], classes: list[str], depth: int):
         self.labels, self.classes, self.depth = labels, classes, depth
@@ -80,7 +94,7 @@ class Scan:
     def group(self, root: str, rel: str) -> dict:
         key = root + ":" + "/".join(rel.split("/")[:self.depth] if "/" in rel else ["."])
         if key not in self.groups:
-            self.groups[key] = {"files": 0, "images_vindr": [], "images_other": collections.Counter(), "embedded_image_files": [],
+            self.groups[key] = {"files": 0, "pdf_files": 0, "images_vindr": [], "images_other": collections.Counter(), "embedded_image_files": [],
                                 "marker_lines": 0, "marker_files": 0, "fields": {}, "scored_rows": 0, "scored_images": set(),
                                 "recoverable_images": set(), "package_files": [], "package_images": set(), "text_lines": []}
         return self.groups[key]
@@ -142,6 +156,15 @@ class Scan:
             if pkg_id or self.ids_in(rel): g["images_vindr"].append(rel)
             else: g["images_other"][kind] += 1
             return
+        if data[:5] == b"%PDF-":
+            text, n_img = pdf_text(data)
+            if text is None:
+                g["images_other"]["pdf, not read"] += 1
+                return
+            g["pdf_files"] += 1
+            if n_img:
+                g["images_other"]["embedded in a pdf"] += n_img
+            data = text.encode("utf-8")
         try:
             text = data.decode("utf-8")
         except UnicodeDecodeError:
@@ -190,7 +213,7 @@ class Scan:
             fields = {k: {"exact": v["exact"], "exact_no_finding": v["exact_no_finding"], "partial": v["partial"], "images": len(v["images"])}
                       for k, v in sorted(g["fields"].items())}
             truth = {k: v for k, v in fields.items() if k != "reply"}
-            out[key] = {"files": g["files"], "images_vindr": len(g["images_vindr"]), "images_other": dict(g["images_other"]),
+            out[key] = {"files": g["files"], "pdf_files_read_as_text": g["pdf_files"], "images_vindr": len(g["images_vindr"]), "images_other": dict(g["images_other"]),
                         "embedded_image_files": len(g["embedded_image_files"]), "marker_lines": g["marker_lines"], "marker_files": g["marker_files"],
                         "label_fields": truth, "reply_fields": {k: v for k, v in fields.items() if k == "reply"},
                         "scored_rows": g["scored_rows"], "scored_images": len(g["scored_images"]), "recoverable_images": len(g["recoverable_images"]),
