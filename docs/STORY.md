@@ -166,12 +166,15 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
   builds packages. `docs/paper/RA-review-answers-2026-12-28.md`, section 0.1.
 - **The public record carried the reference answers.** A run directory holds the replies and, next to them, the task
   list, and the task list holds the reference answer of every task. For the finding tasks on VinDr-CXR that answer is
-  the image's label set from the competition's training file, and the competition rules do not allow passing it on.
+  the image's label set from the competition's training file, and section 7.B of the competition rules restricts
+  passing competition data on.
   Every version of the data record since September held it: 119 images in v0.2.0 and v0.2.1, 199 in v0.3.0, which
   also held the box rows of the confirmatory packages. The repository said in one sentence that the labels were not
   in the bundle; no tool had ever looked. Found on 2026-12-29, when a second look at the record searched with the
   finding names of each image and not only for the box rows. Now: `scripts/check_record_competition_data.py` reads
-  every file meant for the record, and the script that assembles a version refuses a file that does not pass.
+  every file meant for the record, and a version states in its manifest and README what the tool found. The first
+  author decided on 2026-12-30 to keep these files in the record (delta of that day); the first draft of v0.4.0,
+  which left them out, was not published.
 
 ### Lesson B: models do not look at the image unless something forces them, so the tool must look
 
@@ -344,6 +347,14 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   judgments are in `docs/reports/review-2026-12-30-wrong-label-human-check.json`, the note for the manuscript side in
   `docs/paper/RA-review-answers-addendum-2026-12-30.md`. The blinded check across all models that the referee asks
   for is not done and comes after the submission.
+- 2026-12-30 — The question left open on 2026-12-29 is decided. The first author keeps the published versions of
+  the data record as they are and sends no request to restrict them: he reads the competition rules as covering this
+  use in academic research. v0.4.0 therefore adds files and removes none: the analysis package of the article, the
+  five repeat run directories and the data dictionary of the reading files, next to every file of v0.3.0 byte for
+  byte. `scripts/export_record_version.py --additive` builds it; the check tool no longer decides what enters but
+  writes what it finds into the manifest and the README (findings of 199 images, no pixel data). The README says
+  that these statements are outside the CC-BY licence. Built as a draft, not uploaded. Note for the manuscript side:
+  `docs/paper/RA-data-record-v0.4.0-additive-2026-12-30.md`.
 
 ---
 
