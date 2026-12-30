@@ -355,6 +355,8 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   writes what it finds into the manifest and the README (findings of 199 images, no pixel data). The README says
   that these statements are outside the CC-BY licence. Built as a draft, not uploaded. Note for the manuscript side:
   `docs/paper/RA-data-record-v0.4.0-additive-2026-12-30.md`.
+- 2026-12-30, later — Data record v0.4.0 is published: https://doi.org/10.5281/zenodo.25787416, sixteen files, the public record
+  compared with the local files. The DOI is in the README, the citation file and the note for the manuscript side.
 
 ---
 

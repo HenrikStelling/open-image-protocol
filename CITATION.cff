@@ -3,7 +3,7 @@ message: >-
   If you use the Open Image Protocol or its reference implementation, please cite the software release you used
   (Stelling H. Open Image Protocol (OIP), version 0.2.1. Zenodo; 2026. https://doi.org/10.5281/zenodo.23490342).
   If you use the OIP-Bench replies, packages or analysis code, please cite the dataset version you used
-  (OIP-Bench v0.3.0, https://doi.org/10.5281/zenodo.25677540). The accompanying paper (preferred citation below)
+  (OIP-Bench v0.4.0, https://doi.org/10.5281/zenodo.25787416). The accompanying paper (preferred citation below)
   is in preparation.
 type: software
 title: "Open Image Protocol (OIP): self-describing medical image packages for vision-language models"
@@ -20,6 +20,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23052075
     description: "Source code, release v0.2.0 (the state of the paper runs)"
+  - type: doi
+    value: 10.5281/zenodo.25787416
+    description: "OIP-Bench v0.4.0: every file of v0.3.0 unchanged, plus the analysis package of the article, the five repeat run directories and a data dictionary of the reading files (Zenodo; all versions of the data line: 10.5281/zenodo.23040046)"
   - type: doi
     value: 10.5281/zenodo.25677540
     description: "OIP-Bench v0.3.0: the v0.2.1 files unchanged, the pre-registered confirmatory round and the reader study with the readings under pseudonyms (Zenodo; all versions of the data line: 10.5281/zenodo.23040046)"
@@ -57,4 +60,4 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0002-6395-6670"
       affiliation: "Department of Plastic, Aesthetic and Hand Surgery, University Hospital Magdeburg, Otto von Guericke University Magdeburg, Germany"
   year: 2026
-  notes: "Manuscript in preparation; preprint identifier to be added. Data and analysis code: https://doi.org/10.5281/zenodo.25677540"
+  notes: "Manuscript in preparation; preprint identifier to be added. Data and analysis code: https://doi.org/10.5281/zenodo.25787416"
