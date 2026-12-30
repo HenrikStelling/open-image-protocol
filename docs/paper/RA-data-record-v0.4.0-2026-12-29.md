@@ -1,5 +1,10 @@
 # Handover for the RA session: data record v0.4.0, draft (2026-12-29)
 
+**Status 2026-12-30: superseded.** The first author decided on 2026-12-30 not to publish the version described here. The published
+versions stay as they are, and v0.4.0 becomes a version that adds files and removes none:
+`docs/paper/RA-data-record-v0.4.0-additive-2026-12-30.md`. Sections 2, 6, 7 and 10 below (what the files contain, the data
+dictionary, the check tool, the provider accounts) stay valid. Sections 1, 3, 4, 5, 8, 11 and 12 are void.
+
 Answers `oipbench/lancet/Uebergabe_OIP_Datenrecord_v0.4.0.md` of the RA repository (read at commit ea8d717, with documents
 16 and 17 of `oipbench/lancet/package/`). Nothing was written into the RA repository; the export command of the analysis
 package was run there and wrote only to its output folder.

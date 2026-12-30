@@ -23,9 +23,20 @@ or not at all; no file is edited. What the check holds back is written to <out>-
   oip-bench-<tag>-on-request.zip          the run directories held back (paper runs, excluded run, repeat runs, confirmatory
                                           round) and packages/vindr-confirm-meta/, unchanged
 Nothing is uploaded.
+
+--additive builds the other form of a version: every file of v0.3.0 byte for byte, plus the analysis package, the five
+repeat run directories and the data dictionary of the reading files. Nothing is left out and nothing is held back; the
+check is run on every file and its result is written into the manifest and the README instead of deciding what enters.
+
+<out>/ with --additive
+  the eleven files of v0.3.0                 unchanged, copied from --prev, md5 compared with the published record
+  oip-bench-<tag>-analysis.zip               --analysis-dir
+  oip-bench-<tag>-replies-repeats.zip        the five repeat run directories (replies-repeats/)
+  oip-bench-<tag>-reader-data-dictionary.md  bench/reader_readings/DATA_DICTIONARY.md
+  oip-bench-<tag>-MANIFEST.json, oip-bench-<tag>-README.md
 """
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, sys, time, zipfile
+import argparse, hashlib, json, os, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,6 +52,15 @@ GROUP = {"paper": "replies", "excluded": "replies-excluded", "repeats": "replies
 SETS = {"paper-vindr-100": "the 100 VinDr-CXR images", "pilot-vindr-20": "the 20 VinDr-CXR pilot images", "paper-nih-50": "NIH ChestX-ray14",
         "bonescan-40": "the bone scans", "vindr-confirm": "the 80 VinDr-CXR images of the confirmatory round"}
 RULES = 'the rules of the Kaggle competition "VinBigData Chest X-ray Abnormalities Detection"'
+# the eleven files of v0.3.0 (https://doi.org/10.5281/zenodo.25677540) with the md5 the published record states
+V030 = {"oip-bench-confirmatory-2026-11.zip": "cb52fe66ce3ffe0edc0414698d257d55", "oip-bench-reader-study-2026-12.zip": "776704115687040530ddc729f5022aff",
+        "oip-bench-v0.2.1-MANIFEST.json": "c56fbee14b0077342982ea43a416a1d1", "oip-bench-v0.2.1-README.md": "3cb79927a58a0c1e4bcd326747fc155a",
+        "oip-bench-v0.2.1-analysis.zip": "46c462ba3b25cf53010f3b5e8e9b106f", "oip-bench-v0.2.1-meta.zip": "c93effc80c7a8fd4a1984ff80c215282",
+        "oip-bench-v0.2.1-packages.zip": "cc6e9dc92a20e3558576fe39ec18e9ff", "oip-bench-v0.2.1-replies-excluded.zip": "746084a18e17a6cca542f0a88c054956",
+        "oip-bench-v0.2.1-replies-round3.zip": "208b0e15ffeb2c9c5299dd0a0fcdacd2", "oip-bench-v0.2.1-replies.zip": "245daa4ba9a2a866c461456924f5535a",
+        "oip-bench-v0.3.0-README.md": "d6c382817ae20d824099013288e9ada3"}
+ARCHIVE_OF = {"paper": "oip-bench-v0.2.1-replies.zip", "excluded": "oip-bench-v0.2.1-replies-excluded.zip", "round3": "oip-bench-v0.2.1-replies-round3.zip",
+              "confirmatory": "oip-bench-confirmatory-2026-11.zip"}
 
 
 def phase_of(d: Path) -> str | None:
@@ -66,6 +86,143 @@ def clean(scan_args: tuple, p: Path) -> tuple[bool, dict]:
     return all(g["clean"] for g in rep.values()), rep
 
 
+def found(scan_args: tuple, p: Path) -> dict:
+    """What the check reads in one file of the version, as counts and as the sets of images concerned."""
+    s = Scan(*scan_args); s.path(p); G = list(s.groups.values())
+    label_images = set().union(*[f["images"] for g in G for k, f in g["fields"].items() if k != "reply"]) if G else set()
+    return {"vindr_image_files": sum(len(g["images_vindr"]) + len(g["embedded_image_files"]) for g in G), "marker_lines": sum(g["marker_lines"] for g in G),
+            "scored_rows": sum(g["scored_rows"] for g in G), "package_files": sum(len(g["package_files"]) for g in G),
+            "text_lines": sum(len(g["text_lines"]) for g in G), "_label_images": label_images,
+            "_scored_images": set().union(*[g["scored_images"] for g in G]) if G else set(), "_package_images": set().union(*[g["package_images"] for g in G]) if G else set()}
+
+
+def additive(a, results: Path, prev: Path, out: Path, commit: str, scan_args: tuple) -> None:
+    """Every file of v0.3.0 unchanged, plus the analysis package, the repeat run directories and the reader data dictionary."""
+    v021 = json.loads((prev / "oip-bench-v0.2.1-MANIFEST.json").read_text())["bundled_files"]
+    v030c = json.loads((prev / "oip-bench-confirmatory-2026-11/MANIFEST.json").read_text())["bundled_files"]
+    for n, md5 in V030.items():
+        if hashlib.md5((prev / n).read_bytes()).hexdigest() != md5:
+            raise SystemExit(f"{n}: differs from the file published in v0.3.0")
+        shutil.copy2(prev / n, out / n)
+    runs, repeat_pairs = [], []
+    for d in sorted(results.glob("*")):
+        if d.name.startswith("_") or not (d / "results.jsonl").exists():
+            continue
+        phase = phase_of(d)
+        if phase is None:
+            continue
+        files = {n: {"sha256": sha(d / n), "bytes": (d / n).stat().st_size} for n in RUN_FILES if (d / n).exists()}
+        for n, f in files.items():
+            before = v021.get(f"{'replies-round3' if phase == 'round3' else GROUP.get(phase, '')}/{d.name}/{n}") or v030c.get(f"replies-confirmatory/{d.name}/{n}")
+            if phase != "repeats" and (before is None or before["sha256"] != f["sha256"]):
+                raise SystemExit(f"{d.name}/{n}: differs from the copy in the earlier version of the record")
+        info = run_info(d); info.update(phase=phase, files=files, in_version=True,
+                                        archive=ARCHIVE_OF.get(phase, f"oip-bench-{a.tag}-replies-repeats.zip"))
+        if phase == "repeats":
+            repeat_pairs += [(d / n, f"replies-repeats/{d.name}/{n}") for n in files]
+        runs.append(info)
+    missing = [r for r in REPEATS if r not in {x["run"] for x in runs}]
+    if missing:
+        raise SystemExit(f"repeat run directories not found: {missing}")
+    zip_tree(out / f"oip-bench-{a.tag}-replies-repeats.zip", repeat_pairs)
+    src = Path(a.analysis_dir)
+    if not (src / "README.md").exists():
+        raise SystemExit(f"--analysis-dir has no README.md: {src}")
+    zip_tree(out / f"oip-bench-{a.tag}-analysis.zip", [(f, "analysis/" + str(f.relative_to(src))) for f in src.rglob("*") if f.is_file()])
+    shutil.copy2(ROOT / "bench/reader_readings/DATA_DICTIONARY.md", out / f"oip-bench-{a.tag}-reader-data-dictionary.md")
+
+    new_files = {f"oip-bench-{a.tag}-replies-repeats.zip", f"oip-bench-{a.tag}-analysis.zip", f"oip-bench-{a.tag}-reader-data-dictionary.md"}
+    archives, label_images, scored_images, package_images = [], set(), set(), set()
+    for f in sorted(out.iterdir()):
+        c = found(scan_args, f)
+        if c["vindr_image_files"]:
+            raise SystemExit(f"{f.name}: VinDr-CXR image data found")
+        li = c.pop("_label_images"); c["images_with_label_set"] = len(li)
+        label_images |= li; scored_images |= c.pop("_scored_images"); package_images |= c.pop("_package_images")
+        archives.append({"file": f.name, "bytes": f.stat().st_size, "sha256": sha(f), "files": len(zipfile.ZipFile(f).namelist()) if zipfile.is_zipfile(f) else 1,
+                         "origin": "new" if f.name in new_files else "unchanged from v0.3.0 (https://doi.org/10.5281/zenodo.25677540)", "check": c})
+    images = label_images | scored_images | package_images
+    tot = lambda k: sum(x["check"][k] for x in archives)
+    manifest = {"record_version": a.tag, "built": time.strftime("%Y-%m-%dT%H:%M:%S"), "repo": "https://github.com/HenrikStelling/open-image-protocol",
+                "repo_commit": commit, "doi": a.doi or None, "archives": archives, "runs": runs,
+                "check": {"script": "scripts/check_record_competition_data.py",
+                          "result": {"vindr_image_files": 0, "vindr_images_with_findings_stated": len(images), "images_with_label_set_in_a_task_list": len(label_images),
+                                     "result_rows_with_a_score_from_the_label_set": tot("scored_rows"), "lines_with_a_box_row_of_the_training_set": tot("marker_lines"),
+                                     "package_files_naming_a_finding": tot("package_files")},
+                          "per_file": "archives[].check"},
+                "notes": ["Every file of v0.3.0 is in this version byte for byte; `archives[].origin` names the new files.",
+                          "`runs[]` lists every run directory of the study with the archive that holds it and the checksum of its files.",
+                          "`check` states what the files say about single VinDr-CXR images. No file holds VinDr-CXR pixel data."]}
+    (out / f"oip-bench-{a.tag}-MANIFEST.json").write_text(json.dumps(manifest, indent=1))
+    by = lambda phase: [r for r in runs if r["phase"] == phase]
+    rows = lambda phase: sum(r["rows"] for r in by(phase))
+    (out / f"oip-bench-{a.tag}-README.md").write_text(f"""# OIP-Bench data bundle {a.tag}
+
+Frozen model replies, benchmark packages, the confirmatory round, the reader study and the analysis code of the Open Image
+Protocol paper. {('DOI of this version: https://doi.org/' + a.doi) if a.doi else 'DOI of this version: see the Zenodo record'} (all versions:
+https://doi.org/10.5281/zenodo.23040046). Repository: https://github.com/HenrikStelling/open-image-protocol
+
+This version adds files to v0.3.0 and removes none. Every file of v0.3.0 is here byte for byte.
+
+## What is new
+
+- `oip-bench-{a.tag}-analysis.zip`: the code that computes the numbers of the paper from the replies, the analysis plan with all
+  amendments and the results file. Its `README.md` names the steps and the inputs. It supersedes
+  `oip-bench-v0.2.1-analysis.zip`, which stays in the record as published.
+- `oip-bench-{a.tag}-replies-repeats.zip`: the {len(by('repeats'))} run directories of the repeat runs (2026-10-24 to 2026-11-02,
+  {rows('repeats'):,} rows) that the analysis reads and that were in no earlier version.
+- `oip-bench-{a.tag}-reader-data-dictionary.md`: every column of the three reading files in
+  `oip-bench-reader-study-2026-12.zip`, the block codes and the answer codes.
+- `oip-bench-{a.tag}-MANIFEST.json`: every file of this version with size and checksum, and every run directory of the study
+  with the archive that holds it and the checksum of its files.
+
+## Where the run directories are
+
+| Group | Run directories | Rows | Archive |
+|---|---|---|---|
+| Paper runs (dated up to 2026-09-22) | {len(by('paper'))} | {rows('paper'):,} | `oip-bench-v0.2.1-replies.zip` |
+| Run discarded under the no-leakage rule | {len(by('excluded'))} | {rows('excluded'):,} | `oip-bench-v0.2.1-replies-excluded.zip` |
+| Post-hoc runs (2026-09-26 to 2026-10-16) | {len(by('round3'))} | {rows('round3'):,} | `oip-bench-v0.2.1-replies-round3.zip` |
+| Repeat runs (2026-10-24 to 2026-11-02) | {len(by('repeats'))} | {rows('repeats'):,} | `oip-bench-{a.tag}-replies-repeats.zip` |
+| Confirmatory round (2026-11-04 to 2026-11-16) | {len(by('confirmatory'))} | {rows('confirmatory'):,} | `oip-bench-confirmatory-2026-11.zip` |
+
+## Unchanged files
+
+As published in v0.3.0 (https://doi.org/10.5281/zenodo.25677540); `oip-bench-v0.3.0-README.md` describes them:
+`oip-bench-confirmatory-2026-11.zip`, `oip-bench-reader-study-2026-12.zip`, `oip-bench-v0.2.1-replies.zip`,
+`oip-bench-v0.2.1-replies-round3.zip`, `oip-bench-v0.2.1-replies-excluded.zip`, `oip-bench-v0.2.1-packages.zip`,
+`oip-bench-v0.2.1-meta.zip`, `oip-bench-v0.2.1-analysis.zip`, `oip-bench-v0.2.1-MANIFEST.json`, `oip-bench-v0.2.1-README.md`,
+`oip-bench-v0.3.0-README.md`.
+
+## VinDr-CXR
+
+No file of this record holds VinDr-CXR pixel data. VinDr-CXR was obtained under {RULES};
+the images must be obtained there. The checksums of every package file are in the manifests, so that a rebuild can be
+verified.
+
+The benchmark asks for the findings of an image, so the files that document it state findings of single images: the task
+list of a run on VinDr-CXR (`tasks.json`) carries the reference answer of each finding task, and the result rows
+(`results.jsonl`) carry the score computed from it. In the confirmatory round the reference files of 44 of the 80 packages
+also list finding rows with their box measures, and replies repeat them. Counted by
+`scripts/check_record_competition_data.py` of the repository over all files of this version: findings of
+{len(images)} VinDr-CXR images, {tot('scored_rows'):,} scored result rows, {tot('marker_lines'):,} lines with a box row.
+The counts per file are in `oip-bench-{a.tag}-MANIFEST.json`.
+
+These statements about VinDr-CXR images derive from the competition's training annotations. They are in this record for
+the verification of published academic research. They are not covered by the CC-BY-4.0 licence below and remain subject
+to the competition rules, which allow non-commercial use for academic research and education.
+
+Licence: replies, readings, reports and manifests CC-BY-4.0, with the exception named above; the NIH and bone-scan packages
+inherit their sources' licences; the analysis code Apache-2.0.
+""")
+    print(f"{'file':<46} {'bytes':>11}  sha256")
+    for f in sorted(out.iterdir()):
+        print(f"{f.name:<46} {f.stat().st_size:>11}  {sha(f)}")
+    print(f"\nfindings of {len(images)} VinDr-CXR images ({len(label_images)} with the label set in a task list), {tot('scored_rows')} scored rows, {tot('marker_lines')} box-row lines, 0 image files")
+    for phase in ("paper", "excluded", "round3", "repeats", "confirmatory"):
+        print(f"{phase:<13} {len(by(phase)):>2} run directories  {rows(phase):>7} rows")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
@@ -76,17 +233,20 @@ def main() -> None:
     ap.add_argument("--out", default="")
     ap.add_argument("--doi", default="", help="Zenodo DOI of this version (reserve it first)")
     ap.add_argument("--labels", default="")
+    ap.add_argument("--additive", action="store_true", help="every file of v0.3.0 unchanged plus the new files; nothing is left out")
     a = ap.parse_args()
     results, bench, prev = Path(a.results), Path(a.bench_dir), Path(a.prev)
     out = Path(a.out) if a.out else ROOT / "dist" / a.tag
     hold = out.parent / (out.name + "-on-request")
-    for d in (out, hold):
+    for d in (out,) if a.additive else (out, hold):
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
     git = lambda *args: subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
     commit = git("rev-parse", "--short", "HEAD"); dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
     labels, classes = load_labels(labels_path(a.labels)); scan_args = (labels, classes, 1)
+    if a.additive:
+        return additive(a, results, prev, out, commit + ("-dirty" if dirty else ""), scan_args)
     v021 = json.loads((prev / "oip-bench-v0.2.1-MANIFEST.json").read_text())["bundled_files"]
     v030c = json.loads((prev / "oip-bench-confirmatory-2026-11/MANIFEST.json").read_text())["bundled_files"]
 
