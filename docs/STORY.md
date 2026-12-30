@@ -199,6 +199,11 @@ Ordered by what we learned, not by date. Each entry: what we saw, what it was, w
   dropped on quantitative questions when given geometry without computed measurements. Now: the file says "judge it
   from the picture as a ratio; do not compute from your own pixel estimates" (template 0.2.1, D-031), and `oip
   describe` warns when a `core` package is used for quantitative questions.
+- **A rule that sets aside cut-off replies also sets aside answers.** One model writes its reasoning into the reply and
+  often reaches the output cap. The rule "at the cap and reasoning not closed means no answer" was used to correct its
+  adoption count. A human reading of the 23 replies the rule set aside found a commitment to an answer in 10 of them
+  (7 adopt the wrong label, 3 reject it). Now: a mechanical rule on prose replies gives a bound, not the number; the
+  replies it removes are read, and both values are reported. 2026-12-30.
 
 ### Lesson D: at scale, the harness fails in ways that look like model behaviour
 
@@ -332,6 +337,13 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   every run on VinDr images with a finding task out of the open record. What the open record finally holds, and
   whether a form of those runs without the reference answers is published, is the authors' decision and is not
   settled here. The reading files of the reader study gained a data dictionary.
+- 2026-12-30 — The first author read the 70 wrong-label replies behind the correction of 2026-12-28: the 47 that had
+  been re-classified by a language model, and the 23 of the paper run that a rule had set aside as cut off. All 47
+  readings were confirmed. Of the 23, ten contain an answer after all, so the corrected paper-run count of that model
+  is 43 to 47 of 100 and not 36 (lesson C, new scar). The confirmatory counts and "six of eleven models" stand. The
+  judgments are in `docs/reports/review-2026-12-30-wrong-label-human-check.json`, the note for the manuscript side in
+  `docs/paper/RA-review-answers-addendum-2026-12-30.md`. The blinded check across all models that the referee asks
+  for is not done and comes after the submission.
 
 ---
 

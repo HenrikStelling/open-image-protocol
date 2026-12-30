@@ -4,6 +4,9 @@ For the Research_Automation (RA) session. Written by the OIP session on 2026-12-
 `oipbench/PAPER/peer_review_oip_lancet.md` and the twelve questions RA sent. RA changes nothing in this repository; the OIP
 session changed nothing in the RA repository.
 
+**Addendum of 2026-12-30.** A human has checked the read replies of point 3: `docs/paper/RA-review-answers-addendum-2026-12-30.md`.
+The confirmatory counts are confirmed; the paper-run count of GLM-5.3 Flash is 43/100 to 47/100 after reading, not 36/100.
+
 **Rules kept.** The confirmatory round stays as registered (osf.io/9rxbk); nothing in `bench/confirm/`, `bench/run.py`,
 `bench/tasks.py`, `bench/score.py`, `bench/cloudlock.py` or `src/oip/` changed (diff against tag `prereg-confirm-2026-11` empty).
 No model was called. Everything new below is a re-tabulation of frozen replies or a deterministic tool run, and is named
