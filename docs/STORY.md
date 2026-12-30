@@ -367,6 +367,10 @@ Three sentences: what changed, why, which section above it touches. Newest at th
   v0.4.1 is v0.4.0 byte for byte plus that PDF, a manifest and a README; the analysis package stays the one of v0.4.0.
   `scripts/export_record_version.py --extended-tables` builds it, and the check now reads PDFs (new scar under
   lesson A). The counts about VinDr-CXR images are those of v0.4.0. Built as a draft, not uploaded.
+- 2026-12-30, v0.4.1 published — https://doi.org/10.5281/zenodo.25790666, nineteen files, the public record compared
+  with the local files. The PDF changed twice on the manuscript side before the upload; each time the build was
+  redone against the stated checksum and the commit the file belongs to. The DOI is in the README, the citation file
+  and the note for the manuscript side.
 
 ---
 

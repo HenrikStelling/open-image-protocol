@@ -307,7 +307,8 @@ archived on Zenodo as the release bundle built by
 bone-scan packages, manifests and reference files of the VinDr packages (whose images
 are Kaggle competition data and are not redistributed), and a sha256 manifest of every
 file including the ones not bundled, so a rebuild can be verified. Zenodo:
-https://doi.org/10.5281/zenodo.25787416 (v0.4.0, current: every file of v0.3.0 unchanged, plus the
+https://doi.org/10.5281/zenodo.25790666 (v0.4.1, current: every file of v0.4.0 unchanged, plus the
+extended tables of the article as one PDF); https://doi.org/10.5281/zenodo.25787416 (v0.4.0: every file of v0.3.0 unchanged, plus the
 analysis package of the article, the five repeat run directories and a data dictionary of
 the reading files); https://doi.org/10.5281/zenodo.25677540 (v0.3.0: the v0.2.1 files unchanged, the
 pre-registered confirmatory round and the reader study with the readings under
