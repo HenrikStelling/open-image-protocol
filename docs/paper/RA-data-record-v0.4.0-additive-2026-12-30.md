@@ -6,6 +6,9 @@ directories. Nothing was written into the RA repository. Nothing was uploaded; t
 **Status, later on 2026-12-30: published.** v0.4.0 is public at https://doi.org/10.5281/zenodo.25787416. Section 7 gives the DOI,
 the final checksums and what is left for RA. Sections 2 and 5 describe the draft and the order of steps before the upload.
 
+**Status, 2026-12-30, 13:22 CET: v0.4.1 is published** at https://doi.org/10.5281/zenodo.25790666 and is the current
+version. It is v0.4.0 plus the extended tables of the article. Section 8 gives the DOI, the checksums and what is left for RA.
+
 ## 1. The decision
 
 Decided by the first author on 2026-12-30:
@@ -140,3 +143,53 @@ Left for RA:
 2. The data sharing statement cites this DOI.
 3. If the analysis or its README changes again before the submission, the archive in the record no longer equals the
    state of the manuscript; that would need a further version of the record.
+
+## 8. Addendum: v0.4.1 is published
+
+v0.4.1 adds one document to v0.4.0 and removes nothing. The Data sharing statement of the article says that extended
+tables are in the record, and the appendix cites their tables as X<n>; v0.4.0 did not hold that document.
+
+| | |
+|---|---|
+| DOI of the version | 10.5281/zenodo.25790666 (https://doi.org/10.5281/zenodo.25790666) |
+| All versions | 10.5281/zenodo.23040046 |
+| Version, date | v0.4.1, published 2026-12-30 (12:22 UTC, 13:22 CET) |
+| Type, access, licence | dataset, open, CC-BY-4.0 with the exception stated in the README of the version (unchanged wording) |
+| Files | 19, 139,970,931 bytes |
+| Built from | this repository at commit cd13383 (`scripts/export_record_version.py --extended-tables`); the PDF is `oipbench/PAPER/extended_tables_oip_lancet.pdf` of the RA repository at commit 030fc29, byte for byte |
+
+The sixteen files of v0.4.0 were imported into the new version on Zenodo and are byte for byte the published ones (md5 and
+size compared with the public record of v0.4.0 before the build and with the public record of v0.4.1 after publication).
+The three new files:
+
+| file | bytes | sha256 | md5 (as Zenodo states it) |
+|---|---|---|---|
+| `oip-bench-v0.4.1-extended-tables.pdf` | 236,885 | dbe37fcad23c89b4140193948901c86fd65f85e5253481cc34c25ab0860ad117 | 77423c21a73ff211d5107b5dfbeef1a3 |
+| `oip-bench-v0.4.1-MANIFEST.json` | 89,350 | 76071855d28652f2f682e1030905af5d88de4b5ef6813b3dd84888d035377b95 | 1d10aec22f2b63663a20df2b7ba0a198 |
+| `oip-bench-v0.4.1-README.md` | 3,982 | 330f47ae29c36d342f6ac1552f8827802b62febe638ca98a31d88805d61c29f4 | dad85a3289ad770dcbc15e3cb3b29a16 |
+
+The PDF (41 pages) heads its tables "Extended Table X<n>", so a citation X<n> of the article, the appendix or the
+checklists names a table of the document. It was built from the results file that the analysis package holds
+(`oipbench/RESULTS/oip/results.json`, sha256 763614aab7d497334670eb515a47062f05a8913c1851ac5d2f59289ec201bfe3 in the
+package and at RA commit 030fc29). Two earlier builds of the PDF (RA commits 78607be and 46cd621) were replaced before
+the upload and are in no version of the record.
+
+The analysis package is `oip-bench-v0.4.0-analysis.zip`, unchanged; it was not exported again. Two of its files differ
+from the RA repository at 030fc29: `oipbench/config_oip.yaml` (the block on availability, which now names the record and
+the terms of NIH ChestX-ray14) and `oipbench/tools/make_short_appendix.py` (assembles the short appendix). RA judged on
+2026-12-30 that neither is read by the analysis code and that the package stays as published.
+
+What the check reads in v0.4.1: `scripts/check_record_competition_data.py` now reads a PDF as its text. In the extended
+tables it finds no statement about a single VinDr-CXR image, and the document embeds no image; its example reference file
+is that of one NIH ChestX-ray14 image. Read as text for the first time, the two PDFs inside the archives of v0.3.0 (the
+registration of the confirmatory round and the reader information) hold nothing either. The counts of section 3 are
+unchanged: findings of 199 VinDr-CXR images, 14,170 scored result rows, 805 lines with a box row, no pixel data.
+
+Left for RA:
+
+1. `availability.lancet_deposit` in `oipbench/config_oip.yaml`: 10.5281/zenodo.25790666, version v0.4.1, available from
+   30 December 2026.
+2. The Data sharing statement cites this DOI and version.
+3. If the extended tables, the analysis or its README change again before the submission, the record no longer equals the
+   state of the manuscript; that would need a further version of the record.
+
