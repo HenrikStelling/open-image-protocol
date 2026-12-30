@@ -3,6 +3,9 @@
 Replaces `docs/paper/RA-data-record-v0.4.0-2026-12-29.md` where that note describes a version without the VinDr-CXR run
 directories. Nothing was written into the RA repository. Nothing was uploaded; the draft is on the first author's machine.
 
+**Status, later on 2026-12-30: published.** v0.4.0 is public at https://doi.org/10.5281/zenodo.25787416. Section 7 gives the DOI,
+the final checksums and what is left for RA. Sections 2 and 5 describe the draft and the order of steps before the upload.
+
 ## 1. The decision
 
 Decided by the first author on 2026-12-30:
@@ -100,3 +103,40 @@ only. Without that sentence the licence of the record would say more than the ru
   2026-12-29 is kept on the first author's machine and is not published.
 - The data dictionary and the corrections to `bench/reader_readings/README.md` and `REPRODUCE.md` of 2026-12-29.
 - No evidence exists on the retention or training settings of the provider accounts (section 10 of the earlier note).
+
+## 7. Addendum: v0.4.0 is published
+
+| | |
+|---|---|
+| DOI of the version | 10.5281/zenodo.25787416 (https://doi.org/10.5281/zenodo.25787416) |
+| All versions | 10.5281/zenodo.23040046 |
+| Version, date | v0.4.0, published 2026-12-30 by the first author |
+| Type, access, licence | dataset, open, CC-BY-4.0 with the exception stated in the README of the version (section 3) |
+| Files | 16, 139,640,714 bytes |
+| Built from | this repository at commit 0534ef4; analysis package exported from the RA repository at commit eb0756c |
+
+The eleven files of v0.3.0 were imported into the new version on Zenodo and are byte for byte the published ones. The five
+new files:
+
+| file | bytes | sha256 | md5 (as Zenodo states it) |
+|---|---|---|---|
+| `oip-bench-v0.4.0-analysis.zip` | 2,992,421 | 1b48276b903cbfea8036aec22569549d8c1ecdde0288bd35f9fc0298e61e2a1e | 0f653313f58430932f8d31772e6a2465 |
+| `oip-bench-v0.4.0-replies-repeats.zip` | 1,122,265 | e193647aa0f0361b2ea53b82ba4e0580b20c1c604aa12147cdff30db1c21ed20 | 0289e24d084ce92aa3b4c8d882f5aa7e |
+| `oip-bench-v0.4.0-reader-data-dictionary.md` | 8,602 | db7e15fef6cac570a39d93b3560b451062615751b80ac0d6ff52fded66282ccb | 23f658e3cbb9067707e4573649382fe9 |
+| `oip-bench-v0.4.0-MANIFEST.json` | 85,628 | 982f3e44886757f1d595e2ad9ab4773fcd1bb3fe92dabc99d90be978fa0df529 | 75e982b954accc75332f1ebda0f4aca3 |
+| `oip-bench-v0.4.0-README.md` | 3,914 | 1e2fbaf347990c15118247bbd59bcba69820fcc5961ccde39351907e49491047 | 0abc9ddd1ef491583bf6493d5cbb1b34 |
+
+Check after publication: the public record was read through the Zenodo API and compared with the local files; all 16 md5
+values and sizes are equal.
+
+Against the draft of section 2 only the analysis archive, the manifest and the README differ. The analysis archive is the
+export at eb0756c (524 files). It now carries `oipbench/data/raw/review_2026-12-28/box_rows.json`, which names the finding
+rows of the 44 confirmatory packages; the manifest lists the archive with 44 images accordingly. The counts of section 3
+are unchanged: findings of 199 VinDr-CXR images in all, 14,170 scored result rows, 805 lines with a box row, no pixel data.
+
+Left for RA:
+
+1. `availability.lancet_deposit` in `oipbench/config_oip.yaml`: 10.5281/zenodo.25787416.
+2. The data sharing statement cites this DOI.
+3. If the analysis or its README changes again before the submission, the archive in the record no longer equals the
+   state of the manuscript; that would need a further version of the record.
